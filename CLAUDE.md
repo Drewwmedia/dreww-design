@@ -25,6 +25,9 @@ The source of truth for how every Dreww app looks: Reporting, the hub, proposals
 - Teal means good for the client, red (`#da1e28`) means bad, failed, or a form error. Both are UI only, never brand, never a chart series.
 - Colour a delta by meaning, not direction: a cost per lead going down is teal.
 - No tinted fills. Status shows as a coloured dot or icon on white or mist. Selected rows are mist with the name in burgundy.
+- Highlighted text (`::selection`, in `base.css`) is white on burgundy; inside burgundy areas (`.on-burgundy`, the sidebar, the verdict card) it is ink on white, never burgundy on burgundy. Never the browser default.
+- Browser-drawn parts of controls (the search field's clear x, date picker icons, number spinners) are restyled in `base.css` with tokens: Grey 600, ink on hover. Never leave the browser default, which can come out white on grey.
+- No widows: headings and short text balance their lines (`text-wrap: balance` in `base.css`), so no line ends with one or two words alone.
 - The one filled tag: `tag--solid`, solid burgundy with a white dot, for a finished win (Signed, Won). Positive steps on the way (Viewed, Delivering) stay teal `tag--good`.
 - Run `npm test` after adding any new text/background pair, and add the pair to `scripts/check-contrast.mjs`.
 
@@ -34,7 +37,7 @@ The source of truth for how every Dreww app looks: Reporting, the hub, proposals
 - IBM Plex Mono (`--dw-font-mono`) 500, uppercase, 0.08em: column headers, KPI labels, tags, breadcrumbs, IDs, dates, UTM strings.
 
 ### Shape, space and motion
-- The cut corner: top-left is always square. `--dw-cut-xs` 4 (tags, checkboxes), `-sm` 8 (buttons, inputs, nav items), `-md` 12 (panels, KPI cards, large buttons), `-lg` 16 (modals, drawers). Only people's avatars and dots are round.
+- The cut corner: top-left is always square. `--dw-cut-xs` 4 (tags, checkboxes), `-sm` 8 (buttons, inputs, nav items), `-md` 12 (panels, KPI cards, large buttons), `-lg` 16 (modals, drawers). Only people's avatars and dots are round, and client tiles (logo or initials) are evenly rounded squares, corners about 22% of the side (agreed 2026-11-28).
 - 4px spacing scale: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64. When a gap feels tight, go up a step, never down. Table rows 52px, controls 40px (32px in toolbars), panels pad 24px, the page pads 32px.
 - One shadow, `--dw-shadow-float`, only for things that float: menus, popovers, modals, toasts. Cards and panels are flat with a Grey 200 border.
 - Two speeds: 120ms for tints, 350ms with `--dw-ease-wipe` for the button wipe and tab underline. No bounce. Respect `prefers-reduced-motion`.
@@ -42,7 +45,7 @@ The source of truth for how every Dreww app looks: Reporting, the hub, proposals
 ### Never
 1. Coloured bars on the edge of a card, row or notice.
 2. Short dash lines before eyebrows or above headings.
-3. Rounded corners all round, or pills (except avatars and dots).
+3. Rounded corners all round, or pills (except avatars, dots and client tiles).
 4. Stock Tailwind colours (blue-500, green-500, slate, gray).
 5. Gradients on UI: no gradient fills, buttons, borders or text.
 6. Shadows on cards and panels.
@@ -52,7 +55,8 @@ The source of truth for how every Dreww app looks: Reporting, the hub, proposals
 
 ### Components
 - Buttons: one primary per view. Secondary beside it. Quiet for toolbars and repeated row actions. Danger is a red outline and only runs after a confirmation.
-- Forms: label above, always. Mark only optional fields. Units as prefix or suffix inside the field. Errors in red under the field, saying what to type instead. Settings pages save through a bar that appears with the first change.
+- Where a form lives: a **modal** only for a confirmation or at most about three fields, where losing it costs nothing (remove access, change a role, request changes). Anything longer, with sections, a grid of inputs, or figures someone checks against another source, gets **its own page**: its own URL, a "← Back to …" link above the title, sections in panels with help under each heading, and the actions at the end of the form: Cancel (quiet) and Save (primary), Save disabled until something changes. Leaving with unsaved changes asks "Leave without saving?" first. No floating black save bar. **No drawers for forms**; drawers are for previewing a record beside a list.
+- Forms: label above, always. Mark only optional fields. Units as prefix or suffix inside the field. Errors in red under the field, saying what to type instead. In-place edits on a settings page end with the same Cancel and Save, under what they edit (changed 2026-11-27 from the floating save bar: needs Joey and Andrew's OK).
 - Notices stay until the problem is fixed; toasts confirm something just happened and leave after 5 seconds. Anything someone must act on is a notice.
 - Tables: mono headers, figures right-aligned, empty cells are an en dash in Grey 500 with a tooltip saying why, never 0 when the truth is unknown.
 - KPI cards: the comparison line always names the period. At most one verdict card (burgundy) per view.

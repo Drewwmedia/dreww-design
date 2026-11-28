@@ -31,6 +31,8 @@ body{margin:0;font-family:var(--font-sans);font-size:16px;line-height:1.5;color:
 h1,h2,h3,h4{text-wrap:balance} p,li{text-wrap:pretty}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--dw-coral);outline-offset:2px}
+::selection{background:var(--dw-burgundy);color:var(--dw-white)}
+.on-burgundy ::selection,.app-side ::selection,.kpi--verdict ::selection,.side ::selection{background:var(--dw-white);color:var(--dw-ink)}
 
 /* ---------- Doc shell ---------- */
 .shell{display:grid;grid-template-columns:var(--nav-w) minmax(0,1fr);min-height:100vh}
@@ -253,7 +255,7 @@ main{min-width:0}
 .check{display:inline-flex;align-items:center;gap:10px;font-size:14px;cursor:pointer}
 .check input{position:absolute;opacity:0;pointer-events:none}
 .check .box{width:18px;height:18px;flex:none;border:1.5px solid var(--dw-grey-500);border-radius:var(--cut-xs);display:grid;place-items:center;background:var(--dw-white);transition:background-color var(--dur-fast),border-color var(--dur-fast)}
-.check .box svg{width:12px;height:12px;fill:none;stroke:var(--dw-white);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.check .box svg{width:12px;height:12px;fill:none;stroke:var(--dw-ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
 .check input:checked + .box{background:var(--dw-coral);border-color:var(--dw-coral)}
 .check input:checked + .box svg{opacity:1}
 .check input:focus-visible + .box{outline:2px solid var(--dw-coral);outline-offset:2px}
@@ -625,10 +627,10 @@ main{min-width:0}
 .avg{display:flex;align-items:center}
 .avg .av{box-shadow:0 0 0 2px var(--dw-white)}
 .avg .av + .av{margin-left:-8px}
-.ct{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:var(--cut-sm);background:var(--dw-coral);color:var(--dw-white);font-family:var(--font-display);font-size:15px}
-.ct--24{width:24px;height:24px;font-size:12px;border-radius:var(--cut-xs)}
+.ct{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:22%;background:var(--dw-coral);color:var(--dw-white);font-family:var(--font-display);font-size:15px}
+.ct--24{width:24px;height:24px;font-size:12px}
 .ct--40{width:40px;height:40px;font-size:18px}
-.ct--56{width:56px;height:56px;font-size:24px;border-radius:var(--cut-md)}
+.ct--56{width:56px;height:56px;font-size:24px}
 .ct--logo{background:var(--dw-white);box-shadow:inset 0 0 0 1px var(--dw-grey-200)}
 .ct--logo svg{width:62%;height:auto}
 .pt{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;border-radius:var(--cut-sm);background:var(--dw-white);box-shadow:inset 0 0 0 1px var(--dw-grey-200);font-family:var(--font-mono);font-size:9px;font-weight:500;letter-spacing:.04em;color:var(--dw-grey-600)}
@@ -1520,7 +1522,7 @@ main{min-width:0}
         <div class="ph"><div><h3>Rules</h3></div></div>
         <table class="dt"><tbody>
           <tr><td>People</td><td>Round. Photo, or two initials on mist. You are the only burgundy avatar, so you can spot yourself in a list.</td></tr>
-          <tr><td>Clients</td><td>Cut corner tile. The logo on white when we have one, the first letter on coral when we don't. Never a person's shape.</td></tr>
+          <tr><td>Clients</td><td>Slightly rounded square tile (corners about a fifth of its size). The site's icon or an uploaded logo on white when we have one, the first letters on coral when we don't. Never a person's shape.</td></tr>
           <tr><td>Platforms</td><td>The platform's official mark from its brand kit, unchanged, on a white tile. The tiles here are stand-ins.</td></tr>
           <tr><td>Groups</td><td>Overlap by 8&nbsp;px with a white ring. Three faces, then +N.</td></tr>
         </tbody></table>
@@ -1809,8 +1811,10 @@ const QS = [
   ['No dark mode','Agreed','Not in v1. Tokens are named by role so it can come later.'],
   ['14 px base','Agreed','13 px for help text and deltas.'],
   ['One token repo','Agreed','dreww-design: brand tokens shared with the website, an app layer on top, components for the apps only.'],
+  ['Rounded client tiles','Agreed','Nov 28. Client tiles (logo, site icon or initials) are evenly rounded squares, corners about 22% of the side, so lists of clients read as logos, not controls. The cut corner stays on buttons, panels, inputs and tags. Third exception to no rounded corners, after avatars and dots.'],
   ['No soft tints','Applied','No burgundy, teal, coral or amber tints. Status shows as a coloured dot or icon on mist or white. Selected rows use mist.'],
   ['Blue and gold for charts','Agreed','Blue #4058B5 and gold #D4A72C join burgundy and coral as series 3 and 4. Charts only, never in the interface.'],
+  ['Highlighted text in burgundy','Agreed','Nov 26. Selected text is white on burgundy, the system\'s selected colour, and ink on white inside burgundy areas like the sidebar, the verdict card and the sign-in page (.on-burgundy), so a highlight is never burgundy on burgundy.'],
   ['Solid burgundy tag for a finished win','Agreed','Nov 26. Signed, Won and other end states that are good news get a filled burgundy tag with a white dot. Positive steps on the way, like Viewed or Delivering, stay teal.'],
   ['Form errors in red, app and website','Agreed','Red for form errors everywhere. The web design system and the dreww.ca theme follow, replacing burgundy.'],
 ];

@@ -70,7 +70,7 @@
 .check{display:inline-flex;align-items:center;gap:10px;font-size:14px;cursor:pointer}
 .check input{position:absolute;opacity:0;pointer-events:none}
 .check .box{width:18px;height:18px;flex:none;border:1.5px solid var(--dw-grey-500);border-radius:var(--dw-cut-xs);display:grid;place-items:center;background:var(--dw-white);transition:background-color var(--dw-dur-fast),border-color var(--dw-dur-fast)}
-.check .box svg{width:12px;height:12px;fill:none;stroke:var(--dw-white);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.check .box svg{width:12px;height:12px;fill:none;stroke:var(--dw-ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
 .check input:checked + .box{background:var(--dw-coral);border-color:var(--dw-coral)}
 .check input:checked + .box svg{opacity:1}
 .check input:focus-visible + .box{outline:2px solid var(--dw-coral);outline-offset:2px}
@@ -435,10 +435,10 @@
 .avg{display:flex;align-items:center}
 .avg .av{box-shadow:0 0 0 2px var(--dw-white)}
 .avg .av + .av{margin-left:-8px}
-.ct{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:var(--dw-cut-sm);background:var(--dw-coral);color:var(--dw-white);font-family:var(--dw-font-display);font-size:15px}
-.ct--24{width:24px;height:24px;font-size:12px;border-radius:var(--dw-cut-xs)}
+.ct{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:22%;background:var(--dw-coral);color:var(--dw-white);font-family:var(--dw-font-display);font-size:15px}
+.ct--24{width:24px;height:24px;font-size:12px}
 .ct--40{width:40px;height:40px;font-size:18px}
-.ct--56{width:56px;height:56px;font-size:24px;border-radius:var(--dw-cut-md)}
+.ct--56{width:56px;height:56px;font-size:24px}
 .ct--logo{background:var(--dw-white);box-shadow:inset 0 0 0 1px var(--dw-grey-200)}
 .ct--logo svg{width:62%;height:auto}
 .pt{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;border-radius:var(--dw-cut-sm);background:var(--dw-white);box-shadow:inset 0 0 0 1px var(--dw-grey-200);font-family:var(--dw-font-mono);font-size:9px;font-weight:500;letter-spacing:.04em;color:var(--dw-grey-600)}

@@ -23,6 +23,7 @@ const PAIRS = [
   ["dw-white", "dw-burgundy", 4.5, "sidebar, verdict card, selected segment"],
   ["dw-on-burgundy-muted", "dw-burgundy", 4.5, "muted text on burgundy"],
   ["dw-on-burgundy-subtle", "dw-burgundy", 3, "sidebar group labels, 10-11px uppercase"],
+  ["dw-ink", "dw-coral", 3, "checkbox tick and dash on coral"],
   ["dw-teal", "dw-white", 4.5, "good deltas"],
   ["dw-teal", "dw-mist", 4.5, "good deltas on mist"],
   ["dw-red", "dw-white", 4.5, "bad deltas and form errors"],
