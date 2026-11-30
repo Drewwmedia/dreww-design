@@ -305,6 +305,26 @@
   .dw-results--band > .dw-result{border-top:0;padding:0}
 }
 
+/* ============ Cookie banner ============ */
+/* For prototypes. On dreww.ca the banner is HubSpot's own, restyled by web/hubspot-cookie-banner.css.
+   White card bottom-left, Accept all and Refuse all as equal ghost buttons, Choose opens the categories
+   (.dw-option cards, all off but Essential). No close button: closing isn't a choice. */
+.dw-cookie{position:fixed;left:var(--dw-space-xl);bottom:var(--dw-space-xl);z-index:900;width:400px;max-width:calc(100% - 2 * var(--dw-space-xl));display:flex;flex-direction:column;gap:var(--dw-space-md);padding:var(--dw-space-xl);background:var(--dw-white);border:1px solid var(--dw-grey-200);border-radius:var(--dw-cut-lg);box-shadow:var(--dw-shadow-float);animation:dw-cookie-in var(--dw-dur-move) var(--dw-ease-out) both}
+.dw-cookie__title{margin:0;font-family:var(--dw-font-sans);font-size:18px;font-weight:700;line-height:1.3;color:var(--dw-ink)}
+.dw-cookie__text{margin:0;font-size:15px;line-height:1.5;color:var(--dw-grey-600)}
+.dw-cookie__text a{color:var(--dw-burgundy);text-decoration:underline;text-underline-offset:3px}
+.dw-cookie__actions{display:flex;gap:var(--dw-space-sm)}
+.dw-cookie__actions .dw-btn{flex:1 1 0;justify-content:center;min-width:0}
+.dw-cookie__choose{align-self:flex-start;padding:0;border:0;background:none;cursor:pointer;font-family:var(--dw-font-sans);font-size:14px;font-weight:600;color:var(--dw-burgundy);text-decoration:underline;text-underline-offset:3px}
+.dw-cookie__cats{display:flex;flex-direction:column;gap:var(--dw-space-sm)}
+.dw-cookie__cats .dw-option{padding:12px 14px}
+@keyframes dw-cookie-in{from{opacity:0;transform:translateY(var(--dw-space-lg))}to{opacity:1;transform:none}}
+@media (max-width:767px){
+  .dw-cookie{left:var(--dw-space-md);right:var(--dw-space-md);bottom:var(--dw-space-md);width:auto;max-width:none;padding:20px}
+  .dw-cookie__actions{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){.dw-cookie{animation:none}}
+
 /* ============ FAQ ============ */
 .dw-faq-layout{display:grid;grid-template-columns:5fr 7fr;gap:var(--dw-space-3xl);align-items:start}
 .dw-faq-layout__head{position:sticky;top:120px}
