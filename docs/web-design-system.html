@@ -1424,7 +1424,7 @@ footer{padding:40px 0 56px;font-family:var(--font-mono);font-size:11px;text-tran
     <a href="#insight-cards" data-nav>Insight cards <span class="tag tag-soon">Agreed</span></a>
     <a href="#tags" data-nav>Tags &amp; badges <span class="tag tag-soon">Agreed</span></a>
     <a href="#results" data-nav>Result numbers <span class="tag tag-soon">Agreed</span></a>
-    <a href="#cookies" data-nav>Cookie banner <span class="tag tag-review">Review</span></a>
+    <a href="#cookies" data-nav>Cookie banner <span class="tag tag-soon">Agreed</span></a>
     <a href="#forms" data-nav>Forms <span class="tag tag-soon">Agreed</span></a>
     <a href="#header" data-nav>Header &amp; footer <span class="tag tag-soon">Agreed</span></a>
   </div>
@@ -2404,7 +2404,7 @@ footer{padding:40px 0 56px;font-family:var(--font-mono);font-size:11px;text-tran
       <div class="cmp">
         <div class="cmp-head"><div><h3>Option 1 in detail: a card in the corner</h3><p>Bottom left, 400&nbsp;px wide, on every page until someone chooses. It doesn’t cover the page or block scrolling. It rises in once (0.3&nbsp;s), not for reduced motion.</p></div><button class="btn btn--ghost btn--sm" type="button" data-cb-replay>Replay</button></div>
         <div class="cb-stage"><div class="cb-page"><div class="hero"><i></i><i></i><u></u></div><div class="body"><i></i><i></i><i></i></div></div><div data-cb-slot><div class="cb cb-rise" role="region" aria-label="Cookies"><h4>Your cookie choices</h4><p>We use cookies to measure visits and our ads. The essential ones are always on. <a href="#cookies">Privacy policy</a></p><div class="row"><span class="btn btn--ghost btn--sm">Accept all</span><span class="btn btn--ghost btn--sm">Refuse all</span></div><button class="choose" type="button" data-cb-open>Choose</button></div></div></div>
-        <div class="spec-list"><div><b>Card</b>White, Grey 200 border, cut 16, 24 padding. The one shadow allowed besides the header: it floats over the page</div><div><b>Text</b>Title DM Sans 18, 700. Body 15, Grey 600, with the privacy policy link in burgundy</div><div><b>Choices</b>Accept all and Refuse all: the same button, side by side, equal width. Choose opens the categories</div><div><b>Stays until answered</b>No close X: closing isn’t a choice. Reopened from “Cookie settings” in the footer</div></div>
+        <div class="spec-list"><div><b>Card</b>White, Grey 200 border, cut 16, 24 padding. The second shadow on the site, after the header: it floats over the page</div><div><b>Text</b>Title DM Sans 18, 700. Body 15, Grey 600, with the privacy policy link in burgundy</div><div><b>Choices</b>Accept all and Refuse all: the same button, side by side, equal width. Choose opens the categories</div><div><b>Stays until answered</b>No close X: closing isn’t a choice. Reopened from “Cookie settings” in the footer</div></div>
       </div>
 
       <div class="cmp">
@@ -2846,6 +2846,9 @@ footer{padding:40px 0 56px;font-family:var(--font-mono);font-size:11px;text-tran
         <div class="q"><h3>Result numbers: three sizes, always with a period</h3>
           <p>Case study results at Display (82), burgundy, three across with lines between, DM Sans 16 label and a 13&nbsp;px period line. Bands on burgundy kept as live: Anton 52, DM Sans 14 labels in blush, one period line under the band. Reel tiles and proof cards at H2 (44). White on dark, never coral. The real number is in the HTML; it counts up once on scroll (<code>data-dw-count</code>), off for reduced motion. Signs: + − × K M B. Agreed Nov 30, 2026.</p>
           <p class="todo">To do: case study results 101 → 82 with a period line · ship the real numbers in the HTML instead of +0% · band labels from white at 75% to blush, add the period line · reel tile labels from light-coral mono to DM Sans · proof cards and lead-gen results from coral to white, 44 · ~3X → 3× · 4.8★ → 4.8 with the star icon</p></div>
+        <div class="q"><h3>Cookie banner: a white corner card, an equal choice</h3>
+          <p>dreww.ca had none: HubSpot’s banner script with empty settings, and seven trackers loading on the first view. Agreed: HubSpot’s banner, opt-in, English and French, restyled as a white card bottom-left (cut 16, the second shadow on the site, shared with the app). Accept all and Refuse all are the same burgundy ghost button; Choose opens four categories, all off but Essential. No close X; “Cookie settings” in the footer reopens it. Agreed Nov 30, 2026.</p>
+          <p class="todo">To do: privacy owner confirms the setup · turn on the banner in HubSpot (opt-in, EN/FR, Accept all, Decline all, Cookie settings) · import hubspot-cookie-banner.css in the theme · Tag Manager: Clarity, Meta, LinkedIn and Google Ads wait for consent · “Cookie settings” link in the footer · clear the stale cookies-* and TikTok cookies</p></div>
       </div>
     </div>
   </section>

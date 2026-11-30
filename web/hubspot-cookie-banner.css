@@ -1,0 +1,60 @@
+/* Dreww look for HubSpot's cookie banner (Settings → Privacy & consent → Cookies).
+   Import after tokens.css in the theme's main stylesheet. Set the banner in HubSpot to
+   opt-in, with Accept all, Decline all and Cookie settings shown, and Dreww's privacy policy linked.
+   Selectors are HubSpot's (js.hs-banner.com v2); the #hs-banner-parent prefix outranks its own CSS. */
+
+#hs-banner-parent #hs-eu-cookie-confirmation{
+  position:fixed;left:var(--dw-space-xl);right:auto;top:auto;bottom:var(--dw-space-xl);
+  width:400px;max-width:calc(100% - 2 * var(--dw-space-xl));
+  background:var(--dw-white);border:1px solid var(--dw-grey-200);border-radius:var(--dw-cut-lg);
+  box-shadow:var(--dw-shadow-float);font-family:var(--dw-font-sans);color:var(--dw-grey-600);
+  animation:dw-hs-cookie-in var(--dw-dur-move) var(--dw-ease-out) both;
+}
+#hs-banner-parent #hs-eu-cookie-confirmation-inner{padding:var(--dw-space-xl);max-width:none;background:none}
+#hs-banner-parent #hs-eu-header-container{font-size:18px;font-weight:700;line-height:1.3;color:var(--dw-ink)}
+#hs-banner-parent #hs-eu-cookie-confirmation-inner p{font-size:15px;line-height:1.5;color:var(--dw-grey-600)}
+#hs-banner-parent #hs-eu-cookie-confirmation a{color:var(--dw-burgundy);text-decoration:underline;text-underline-offset:3px}
+
+/* Accept all and Decline all: the same ghost button, equal width, side by side */
+#hs-banner-parent #hs-eu-cookie-confirmation-buttons-area,
+#hs-banner-parent #hs-eu-confirmation-button-group{display:flex;flex-wrap:wrap;gap:var(--dw-space-sm);margin-top:var(--dw-space-md)}
+#hs-banner-parent #hs-eu-confirmation-button,
+#hs-banner-parent #hs-eu-decline-button,
+#hs-banner-parent #hs-modal-accept-all,
+#hs-banner-parent #hs-modal-decline-all,
+#hs-banner-parent #hs-modal-save-settings{
+  flex:1 1 0;min-width:0;margin:0;padding:11px 20px;
+  font-family:var(--dw-font-display);font-weight:400;font-size:16px;line-height:1.1;text-transform:uppercase;letter-spacing:.01em;
+  color:var(--dw-burgundy);background:transparent;border:0;border-radius:var(--dw-cut-md);
+  box-shadow:inset 0 0 0 2px var(--dw-burgundy);cursor:pointer;
+  transition:background-color var(--dw-dur-tint) var(--dw-ease-out),color var(--dw-dur-tint) var(--dw-ease-out);
+}
+#hs-banner-parent #hs-eu-confirmation-button:hover,#hs-banner-parent #hs-eu-decline-button:hover,
+#hs-banner-parent #hs-modal-accept-all:hover,#hs-banner-parent #hs-modal-decline-all:hover,#hs-banner-parent #hs-modal-save-settings:hover{background:var(--dw-burgundy);color:var(--dw-white)}
+#hs-banner-parent #hs-eu-cookie-settings-button{
+  margin-top:var(--dw-space-sm);padding:0;background:none;border:0;
+  font-family:var(--dw-font-sans);font-size:14px;font-weight:600;color:var(--dw-burgundy);text-decoration:underline;text-underline-offset:3px;
+}
+/* No close X: closing isn't a choice */
+#hs-banner-parent #hs-eu-close-button{display:none}
+
+/* Settings: the categories as Dreww option cards, ticked in coral */
+#hs-banner-parent #hs-modal-content{background:var(--dw-white);border-radius:var(--dw-cut-lg);font-family:var(--dw-font-sans);color:var(--dw-grey-600);box-shadow:var(--dw-shadow-float)}
+#hs-banner-parent #hs-modal-content h2,#hs-banner-parent #hs-modal-content h3{font-family:var(--dw-font-sans);font-weight:700;color:var(--dw-ink);text-transform:none}
+#hs-banner-parent .hs-category-row{border:1px solid var(--dw-grey-200);border-radius:var(--dw-cut-md);padding:12px 14px;margin-bottom:var(--dw-space-sm)}
+#hs-banner-parent .hs-category-label{font-weight:700;color:var(--dw-ink)}
+#hs-banner-parent .hs-category-description{font-size:13px;color:var(--dw-grey-600)}
+#hs-banner-parent .hs-always-active-label{font-family:var(--dw-font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dw-grey-500)}
+#hs-banner-parent .hs-toggle-switch.hs-toggle-selected-flag{background:var(--dw-coral)}
+#hs-banner-parent #hs-modal-close-button{color:var(--dw-ink)}
+
+#hs-banner-parent #hs-eu-cookie-confirmation button:focus-visible,
+#hs-banner-parent #hs-modal-content button:focus-visible,
+#hs-banner-parent .hs-toggle-switch-input:focus-visible{outline:3px solid var(--dw-coral);outline-offset:5px;box-shadow:0 0 0 2px var(--dw-white),0 0 0 4px var(--dw-burgundy)}
+
+@keyframes dw-hs-cookie-in{from{opacity:0;transform:translateY(var(--dw-space-lg))}to{opacity:1;transform:none}}
+@media (max-width:767px){
+  #hs-banner-parent #hs-eu-cookie-confirmation{left:var(--dw-space-md);right:var(--dw-space-md);bottom:var(--dw-space-md);width:auto;max-width:none}
+  #hs-banner-parent #hs-eu-confirmation-button,#hs-banner-parent #hs-eu-decline-button{flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){#hs-banner-parent #hs-eu-cookie-confirmation{animation:none}}

@@ -16,6 +16,7 @@ The source of truth for how dreww.ca looks, for prototypes in artifacts and for 
 | `web/glossary.json` | One French name for each English term, used in menus, copy and addresses. |
 | `web/fr.js` | `frTypo(text)`: French spaces, decimals, thousands and money. |
 | `web/motion.js` | Card ink spread, one-open FAQ, draggable marquees, Final CTA word rise and cycling phrase. Opt-in by data attribute. |
+| `web/hubspot-cookie-banner.css` | HubSpot's cookie banner restyled to the agreed card. Import after tokens.css in the theme. |
 | `web/tailwind.preset.js` | Tailwind 3 preset: colours, type scale, spacing, cut corners and easings, all pointing at the tokens. |
 
 Header, menu and footer are single theme modules (`hv4-*`), not shared components. Their agreed look and behaviour are on the reference page; build them from it.
@@ -83,6 +84,14 @@ Header, menu and footer are single theme modules (`hv4-*`), not shared component
 - Label DM Sans 16, 600. Every result says when and compared with what: a 13px period line under the label (`.dw-result__period`), or one line under a band (`.dw-results__period`). A number without a period doesn't go on the site.
 - The real number is in the HTML. `data-dw-count` counts it up once on scroll (1.4s), never for reduced motion; never ship "+0%".
 - Write `+180%`, `−48%` (true minus), `24×` (never X), `62.3M` / `448K` / `1.5B` (one decimal at most), `$1,875` (French through `frTypo`). Ratings: the number plus the star icon. No tildes: round and say "about" in the label.
+### Cookie banner
+- Every page asks before tracking. HubSpot's own banner (Settings → Privacy & consent), opt-in, English and French, restyled by `web/hubspot-cookie-banner.css`. Prototypes use `.dw-cookie`.
+- A white card bottom-left, 400px (full width minus 12 on phone), cut 16, `--dw-shadow-float`. Title DM Sans 18 700, text 15 Grey 600, privacy policy link in burgundy. It rises in once (0.3s), not for reduced motion. It never covers or blocks the page.
+- Accept all and Refuse all are the same burgundy ghost button, equal width, side by side (stacked on phone). Never a louder Accept. Choose opens four categories as option cards: Essential (always on), Analytics, Advertising, Functionality, all off by default.
+- No close X: closing isn't a choice. "Cookie settings" in the footer reopens it (`_hsp.push(['showBanner'])`).
+- French says *témoins*. Trackers in Google Tag Manager (Clarity, Meta, LinkedIn, Google Ads) fire only after their category is accepted.
+
+### Imagery
 - Five shapes: 9:16 for reels (`.dw-media--reel`), 4:5 for people (`--portrait`), 3:2 for case study and studio photos (`--photo`), 16:9 for video and covers (`--wide`), 1:1 only for round avatars (`.dw-avatar`).
 - Images take their container's cut corner: 12 by default, 16 inside big cards (`--lg`). Circles only for avatars. Round 22 only for the hero reels (`--reel.dw-media--phone`).
 - Always `object-fit: cover`, never fill or stretch. Set the focal point with `--focus` so faces stay in frame.
@@ -100,7 +109,7 @@ Header, menu and footer are single theme modules (`hv4-*`), not shared component
 - Spacing scale 4, 8, 12, 16, 24, 32, 48, 64, 120. Eyebrow → heading → lede 16, heading block → content 48, columns 24 apart, cards 12 apart.
 - Sections pad 120 top and bottom (64 on phone); the hero is the only exception. Container 1520 max, side margins 40 (20 on mobile).
 - Cut corner, top-left always square: 4 (tags, kbd), 8 (inputs, small buttons, chips), 12 (buttons, small and FAQ cards, option cards), 16 (big cards, menu and footer panels). Only circles are round (icon buttons, avatars, dots). The hero reels stay rounded: they read as phones.
-- One shadow: the scrolled header. Cards are flat with a Grey 200 border.
+- Two shadows: the scrolled header (`--dw-shadow-header`) and the cookie banner floating over the page (`--dw-shadow-float`). Cards are flat with a Grey 200 border.
 
 ### Motion and focus
 - Four speeds: tint 0.12s (colour, border, opacity), move 0.3s (nudges, chevrons, the plus turning), wipe 0.5s (button wipes, underlines, ink spread, the FAQ opening), rise 1.4s with the heading at 1.8s. Use `--dw-dur-*`; `npm test` fails on a raw duration.

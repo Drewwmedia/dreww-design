@@ -7,7 +7,8 @@ import { readFileSync } from "node:fs";
 const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 const web = read("../web/tokens.css");
 const app = read("../src/tokens.css");
-const comp = read("../web/components.css");
+// components.css and the HubSpot cookie banner overrides follow the same rules
+const comp = read("../web/components.css") + "\n" + read("../web/hubspot-cookie-banner.css");
 let problems = [];
 
 // 1. Tokens only
