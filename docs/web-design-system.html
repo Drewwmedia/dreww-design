@@ -1335,6 +1335,66 @@ main{min-width:0}
 .btn--ink{background:transparent;color:#111;box-shadow:inset 0 0 0 2px #111}
 @media (max-width:1000px){.cbo-grid,.cbo-hier{grid-template-columns:1fr}.cbo{border-left:0;border-top:1px solid var(--color-grey-200)}.cbo:first-child{border-top:0}.cbo-hier > div{border-left:0;border-top:1px solid var(--color-grey-200)}.cbo-hier > div:first-child{border-top:0}}
 
+
+/* ===== System pages ===== */
+.sp-pair{display:grid;grid-template-columns:1fr 1fr}
+.sp-pair > div{position:relative;min-width:0}
+.sp-pair > div + div{border-left:1px solid var(--color-grey-200)}
+.sp-lbl{position:absolute;left:16px;top:12px;z-index:2;font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#f3dce6}
+.sp-lbl.dk{color:var(--color-grey-500)}
+/* 404 */
+.sp-404{position:relative;height:440px;background:var(--color-burgundy);overflow:hidden;display:grid;place-items:center;text-align:center;color:#fff;padding:32px}
+.sp-404::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(137,41,81,.55),rgba(137,41,81,.9)),repeating-linear-gradient(90deg,rgba(17,17,17,.25) 0 18px,transparent 18px 46px);opacity:.9}
+.sp-404::after{content:"";position:absolute;right:-120px;bottom:-140px;width:420px;height:420px;background:radial-gradient(closest-side,rgba(238,116,100,.55),rgba(238,116,100,.2) 48%,rgba(238,116,100,0))}
+.sp-404 > div{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:520px}
+.sp-404 .eb{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-coral)}
+.sp-404 h4{margin:0;font-family:var(--font-heading);font-weight:400;text-transform:uppercase;line-height:1.02;color:#fff}
+.sp-404 h4 em{font-style:normal;color:var(--color-coral)}
+.sp-404 p{margin:0;font-size:15px;line-height:1.5;color:#f3dce6}
+.sp-404 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.sp-404 .ch-live{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 12px}
+.sp-404 .ch-new{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.12);border-radius:0 8px 8px 8px;padding:7px 11px}
+.sp-404 .acts{display:flex;gap:16px;align-items:center;margin-top:4px}
+.sp-404 .lk{font-family:var(--font-heading);font-size:15px;text-transform:uppercase;color:#fff;display:inline-flex;gap:6px;align-items:center}
+.sp-404 .ph{position:absolute;left:16px;bottom:12px;z-index:2;font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#f3dce6;opacity:1}
+/* thank you */
+.sp-forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:24px;background:var(--color-mist)}
+.sp-form{background:#fff;border:1px solid var(--color-grey-200);border-radius:0 16px 16px 16px;padding:24px;display:flex;flex-direction:column;gap:10px;min-height:250px}
+.sp-form .src{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-grey-500);margin-bottom:6px}
+.sp-form .live-t{font-family:var(--font-body);font-size:30px;font-weight:700;line-height:1.25;color:#111}
+.sp-form .live-p{font-size:16px;line-height:1.25;color:#111}
+.sp-form .ok{width:28px;height:28px;color:#215F6A;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sp-form h5{margin:0;font-family:var(--font-body);font-size:22px;font-weight:700;line-height:1.3;color:#111}
+.sp-form p{margin:0;font-size:15px;line-height:1.5;color:var(--color-grey-600)}
+.sp-form ol{margin:4px 0 0;padding-left:20px;font-size:14px;line-height:1.5;color:var(--color-grey-600)}
+.sp-form ol li::marker{font-family:var(--font-mono);color:var(--color-coral)}
+.sp-form .nx{margin-top:auto;font-family:var(--font-heading);font-size:15px;text-transform:uppercase;color:var(--color-burgundy);display:inline-flex;gap:6px;align-items:center}
+.sp-form .nx svg,.sp-404 .lk svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* search */
+.sp-search{background:#fff;padding:28px 32px;min-height:420px}
+.sp-search.live{font-family:Helvetica,Arial,sans-serif}
+.sp-search.live .nav{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;color:#1a2b49;margin-bottom:26px}
+.sp-search.live .nav span:first-child{font-family:var(--font-heading);font-size:18px;color:#111;font-weight:400}
+.sp-search.live .nav i{font-style:normal;margin-left:18px}
+.sp-search.live h4{margin:0 0 8px;font-size:24px;color:#1a2b49;font-family:Helvetica,Arial,sans-serif}
+.sp-search.live small{display:block;font-size:10px;color:#666;margin-bottom:14px}
+.sp-search.live .r{margin-bottom:16px}
+.sp-search.live .r b{display:block;font-size:12px;color:#1a2b49;margin-bottom:4px}
+.sp-search.live .r p{margin:0;font-size:10px;line-height:1.6;color:#333}
+.sp-search.new .bar{display:flex;align-items:center;gap:10px;border-bottom:2px solid #111;padding-bottom:10px;margin-bottom:8px}
+.sp-search.new .bar svg{width:20px;height:20px;fill:none;stroke:var(--color-coral);stroke-width:2;stroke-linecap:round}
+.sp-search.new .bar span{font-family:var(--font-heading);font-size:30px;text-transform:uppercase;line-height:1}
+.sp-search.new .meta{display:flex;justify-content:space-between;align-items:center;margin:12px 0 4px}
+.sp-search.new .meta small{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--color-grey-500)}
+.sp-search.new .r{display:block;padding:14px 0;border-bottom:1px solid var(--color-grey-200)}
+.sp-search.new .r .k{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--color-coral)}
+.sp-search.new .r b{display:block;font-size:17px;line-height:1.3;color:#111;margin:4px 0}
+.sp-search.new .r p{margin:0;font-size:14px;line-height:1.5;color:var(--color-grey-600);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sp-search.new mark{background:none;color:var(--color-burgundy);font-weight:700}
+.sp-none{padding:20px 32px;border-top:1px solid var(--color-grey-200);display:flex;flex-direction:column;gap:6px}
+.sp-none b{font-size:15px}.sp-none p{margin:0;font-size:14px;color:var(--color-grey-600)}
+@media (max-width:1000px){.sp-pair,.sp-forms{grid-template-columns:1fr}.sp-pair > div + div{border-left:0;border-top:1px solid var(--color-grey-200)}}
+
 /* ---------- Decisions ---------- */
 .decide{background:var(--color-burgundy);color:#fff;padding:88px 0}
 .decide h2{color:#fff}
@@ -1425,6 +1485,7 @@ footer{padding:40px 0 56px;font-family:var(--font-mono);font-size:11px;text-tran
     <a href="#tags" data-nav>Tags &amp; badges <span class="tag tag-soon">Agreed</span></a>
     <a href="#results" data-nav>Result numbers <span class="tag tag-soon">Agreed</span></a>
     <a href="#cookies" data-nav>Cookie banner <span class="tag tag-soon">Agreed</span></a>
+    <a href="#system" data-nav>System pages <span class="tag tag-review">Review</span></a>
     <a href="#forms" data-nav>Forms <span class="tag tag-soon">Agreed</span></a>
     <a href="#header" data-nav>Header &amp; footer <span class="tag tag-soon">Agreed</span></a>
   </div>
@@ -2444,6 +2505,66 @@ footer{padding:40px 0 56px;font-family:var(--font-mono);font-size:11px;text-tran
   b.addEventListener('click',function(){var c=slot.querySelector('.cb');c.classList.remove('cb-rise');void c.offsetWidth;c.classList.add('cb-rise')});
 })();
 </script>
+
+
+  <!-- SYSTEM PAGES -->
+  <section class="sec" id="system">
+    <div class="wrap">
+      <h2>System pages</h2>
+      <p class="lede">The pages nobody plans a visit to: the 404, what a form says after sending, and search results. Read from dreww.ca on Nov 30, 2026. The 500 error, password and email-preference pages can’t be seen from outside; they follow the 404’s template.</p>
+
+      <p class="sub">404</p>
+      <div class="cmp">
+        <div class="cmp-head"><div><h3>Live vs proposed</h3><p>The live 404 is one of the best pages on the site. Proposed keeps it and fixes three rule breaks: the coral “404.”, the pill links and a 54&nbsp;px title between sizes.</p></div></div>
+        <div class="sp-pair"><div><span class="sp-lbl">Live</span><div class="sp-404"><div><span class="eb">Error 404 · You took the scenic route</span><h4 style="font-size:40px">Some who wander find the view. You found a <em>404.</em></h4><p>The page you wanted isn’t up here. Let’s get you back down the mountain.</p><div class="chips"><span class="ch-live">Services</span><span class="ch-live">Clients</span><span class="ch-live">Insights</span><span class="ch-live">Contact</span></div><div class="acts"><span class="btn btn--primary btn--sm">Book a call</span><span class="lk">Back to home <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div></div><span class="ph">Mont Royal photo under the wash, as live</span></div></div><div><span class="sp-lbl">Proposed</span><div class="sp-404"><div><span class="eb">Error 404 · You took the scenic route</span><h4 style="font-size:clamp(32px,4.4vw,52px)">Some who wander find the view. You found a 404.</h4><p>The page you wanted isn’t up here. Let’s get you back down the mountain.</p><div class="chips"><span class="ch-new">Services</span><span class="ch-new">Clients</span><span class="ch-new">Insights</span><span class="ch-new">Contact</span></div><div class="acts"><span class="btn btn--primary btn--sm">Book a call</span><span class="lk">Back to home <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div></div><span class="ph">Mont Royal photo under the wash, as live</span></div></div></div>
+        <div class="spec-list"><div><b>Kept</b>Mont Royal photo, burgundy wash, corner glow, the copy, Book a call and Back to home</div><div><b>Title</b>H1 size (68), all white: the highlight stays for the homepage hero and Final CTA</div><div><b>Links</b>Four chips on dark (white on a 12% wash, cut 8), never pills</div><div><b>French</b>The French 404 under /fr/, same layout</div></div>
+      </div>
+
+      <p class="sub">After a form is sent</p>
+      <div class="cmp">
+        <div class="cmp-head"><div><h3>Live: HubSpot’s rich text, inside the form</h3><p>Every form says “Form submitted” in 30&nbsp;px bold, a size from no scale, and stops there.</p></div></div>
+        <div class="sp-forms"><div class="sp-form"><span class="src">Book a call · live</span><span class="live-t">Form submitted</span><span class="live-p">Thank you, please check your emails for a confirmation message and instructions for the next steps.</span></div><div class="sp-form"><span class="src">Contact · live</span><span class="live-t">Form submitted</span><span class="live-p">Thank you, we’ll be in touch soon.</span></div><div class="sp-form"><span class="src">Newsletter · live</span><span class="live-t">Subscription confirmed</span><span class="live-p">Thank you for subscribing. You’ll soon receive Dreww’s latest resources, insights, and updates.</span></div></div>
+      </div>
+      <div class="cmp">
+        <div class="cmp-head"><div><h3>Proposed: say it’s done, what happens next, and where to go</h3><p>Stays inside the form card, no new page. A teal check (the positive colour), a DM Sans title, the next steps, and one link onward. The steps are example copy.</p></div></div>
+        <div class="sp-forms"><div class="sp-form"><span class="src">Book a call · proposed</span><svg class="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><h5>Your call request is in</h5><p>We’ve emailed you a confirmation.</p><ol><li>A strategist reads your answers today.</li><li>You get a calendar invite within one business day.</li><li>The call: 30 minutes, no pitch deck.</li></ol><span class="nx">Watch our work <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div><div class="sp-form"><span class="src">Contact · proposed</span><svg class="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><h5>Message sent</h5><p>Someone from the team replies within one business day, from a real inbox.</p><span class="nx">Read our insights <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div><div class="sp-form"><span class="src">Newsletter · proposed</span><svg class="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><h5>You’re subscribed</h5><p>New insights arrive when they’re published, in the language you chose. No spam.</p><span class="nx">Read the latest insight <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div></div>
+        <div class="spec-list"><div><b>Icon</b>circle-check, 28, teal: the positive-state colour</div><div><b>Title</b>DM Sans 22, 700: what just happened, in the visitor’s words</div><div><b>Next</b>What happens and when; numbered when there are steps</div><div><b>Onward</b>One text link with an arrow. Tracking fires on HubSpot’s success event, so no thank-you page is needed</div></div>
+      </div>
+
+      <p class="sub">Search results</p>
+      <div class="cmp">
+        <div class="cmp-head"><div><h3>Live vs proposed</h3><p>Live, search results use HubSpot’s untouched default template: a placeholder menu (Home, Products, Pricing, Blog, Company), navy text, and French pages mixed into English results. Proposed: the site’s header and footer, results in the page’s language, typed by kind. Proposed results are samples.</p></div></div>
+        <div class="sp-pair"><div><span class="sp-lbl dk">Live, simplified</span><div class="sp-search live"><div class="nav"><span>dreww</span><span><i>Home</i><i>Products</i><i>Pricing</i><i>Blog</i><i>Company</i></span></div><h4>Search results for “social”</h4><small>Displaying 1 – 10 of 81 results</small><div class="r"><b>Organic Social Media Agency in Montreal | Dreww</b><p>Dreww creates organic social media content and manages strategic publishing, community and paid amplification to build demand for your brand year-round…</p></div><div class="r"><b>Agence de médias sociaux à Montréal | Dreww</b><p>Spécialiste en publicité sociale, l’agence a vu de nombreuses entreprises…</p></div><div class="r"><b>Marketing Insights | Social Media, Paid Ads &amp; AI | Dreww</b><p>Read the Dreww team’s analysis of social media, paid advertising and AI search…</p></div></div></div><div><span class="sp-lbl dk">Proposed</span><div class="sp-search new"><div class="bar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Social</span></div><div class="meta"><small>24 results in English</small><span style="display:flex;gap:6px"><span class="pc is-on">All</span><span class="pc">Services</span><span class="pc">Insights</span><span class="pc">Case studies</span></span></div>
+<a class="r" href="#system"><span class="k">Service</span><b>Always-On Social Media</b><p>Organic <mark>social</mark> media content, publishing, community and paid amplification that build demand year-round.</p></a>
+<a class="r" href="#system"><span class="k">Insight · 9 min</span><b>Why every post starts from zero</b><p>Your brand’s organic <mark>social</mark> isn’t failing because of your <mark>social</mark> media manager…</p></a>
+<a class="r" href="#system"><span class="k">Case study</span><b>Natrel: Always-On Social</b><p>How a dairy brand built a <mark>social</mark> presence people watch to the end.</p></a></div>
+<div class="sp-none"><b>No results for “socail”</b><p>Check the spelling, or try one of these: <span class="pc" style="margin-left:4px">Services</span> <span class="pc">Insights</span> <span class="pc">Book a call</span></p></div></div></div>
+        <div class="spec-list"><div><b>Query</b>Anton, as typed in the header search, with the coral search icon</div><div><b>Results</b>Kind in coral mono, DM Sans 700 title, two-line snippet with the term in burgundy bold</div><div><b>Filter</b>Chips by kind; only the page’s language</div><div><b>Nothing found</b>Say so, suggest a spelling check and three chips</div></div>
+      </div>
+
+      <div class="cmp">
+        <div class="cmp-head"><div><h3>What the live site does today</h3><p>dreww.ca, Nov 30, 2026.</p></div></div>
+        <div class="audit-wrap"><table class="audit">
+          <thead><tr><th>Page</th><th>Today</th><th>Agreed rule it meets</th></tr></thead>
+          <tbody>
+            <tr><td>404</td><td>Custom and on brand; coral “404.”, pill chips, 54&nbsp;px title</td><td class="new">Keep; title H1 and all white, chips cut 8</td></tr>
+            <tr><td>Form thank-yous</td><td>“Form submitted” / “Subscription confirmed”, 30&nbsp;px bold, no next step</td><td class="new">Title, what happens next, one link onward</td></tr>
+            <tr><td>Search results</td><td>HubSpot default template: placeholder menu, navy, EN and FR mixed</td><td class="new">Theme header and footer, one language, typed results, empty state</td></tr>
+            <tr><td>500, password, email preferences</td><td>Not visible from outside</td><td class="new">Follow the 404 template; checked when the theme is built</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="card-decide">
+        <h3>Your call</h3>
+        <div class="cd-grid">
+          <div><b>Keep the 404</b><p>Already the most on-brand page; three small rule breaks.</p><p class="cd-rec">Keep it, with the title at H1 and all white, and chips instead of pills. Use it as the template for 500 and password pages.</p></div>
+          <div><b>Thank-yous that lead on</b><p>“Form submitted” and nothing else.</p><p class="cd-rec">Inside the form: a check, what just happened, what happens next, and one link onward. No separate thank-you page.</p></div>
+          <div><b>Rebuild search results</b><p>The only page on the site with someone else’s menu.</p><p class="cd-rec">Build the results template in the theme: header and footer, one language, typed results and an empty state.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- FORMS -->
   <section class="sec" id="forms">
