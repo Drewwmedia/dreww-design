@@ -124,7 +124,29 @@
     });
   }
 
-  function init(root) { root = root || document; inkSpread(root); faq(root); marquee(root); cta(root); video(root); }
+  /* Result count-up: the real number stays in the HTML; it counts from zero once when it
+     scrolls into view, then is set back to the exact text. <span data-dw-count>+180%</span> */
+  function count(root) {
+    root.querySelectorAll('[data-dw-count]').forEach((el) => {
+      if (el.dataset.dwOn) return; el.dataset.dwOn = '1';
+      const final = el.textContent.trim();
+      const m = final.match(/^([^\d]*)([\d.,]+)(.*)$/);
+      if (!m || still() || !('IntersectionObserver' in window)) return;
+      const n = parseFloat(m[2].replace(/,/g, '')), dec = (m[2].split('.')[1] || '').length, comma = m[2].includes(',');
+      const fmt = (v) => { const t = v.toFixed(dec); return comma ? Number(t).toLocaleString('en-CA', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : t; };
+      const dur = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dw-dur-rise')) || 1.4) * 1000;
+      new IntersectionObserver((es, o) => es.forEach((e) => {
+        if (!e.isIntersecting) return; o.disconnect();
+        el.setAttribute('aria-label', final);
+        const t0 = performance.now();
+        const tick = (now) => { const k = Math.min(1, (now - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
+          el.textContent = k < 1 ? m[1] + fmt(n * ease) + m[3] : final; if (k < 1) requestAnimationFrame(tick); else el.removeAttribute('aria-label'); };
+        requestAnimationFrame(tick);
+      }), { threshold: 0.5 }).observe(el);
+    });
+  }
+
+  function init(root) { root = root || document; inkSpread(root); faq(root); marquee(root); cta(root); video(root); count(root); }
   window.DrewwMotion = { init };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init()); else init();
 })();
