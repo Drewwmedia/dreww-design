@@ -1234,6 +1234,56 @@ main{min-width:0}
 @media (max-width:1000px){.rn-pair,.rn-left,.rn-cards{grid-template-columns:1fr}.rn-reels{grid-template-columns:1fr 1fr}}
 @media (max-width:767px){.rn-band{grid-template-columns:1fr}.rn-band > div{border-left:0;border-top:1px solid var(--color-grey-200);padding:20px 0}.rn-band > div:first-child{border-top:0}.rn-stage{padding:32px 16px}}
 
+
+/* ===== Cookie banner ===== */
+.cb-alert{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;padding:20px 24px;border-top:1px solid var(--color-grey-200)}
+.cb-alert svg{width:22px;height:22px;color:#da1e28;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.cb-alert b{display:block;font-size:16px;margin-bottom:4px}
+.cb-alert p{margin:0;font-size:14px;color:var(--color-grey-600);line-height:1.55}
+.cb-trackers{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cb-stage{position:relative;background:var(--color-mist);padding:32px;min-height:520px;overflow:hidden}
+.cb-page{background:#fff;border:1px solid var(--color-grey-200);border-radius:0 12px 12px 12px;height:456px;overflow:hidden;position:relative}
+.cb-page .hero{background:var(--color-burgundy);height:200px;padding:32px;color:#fff}
+.cb-page .hero i{display:block;width:60%;height:22px;background:rgba(255,255,255,.85);margin:10px 0;border-radius:2px}
+.cb-page .hero i:nth-child(2){width:42%}
+.cb-page .hero u{display:block;width:36%;height:10px;background:#f3dce6;opacity:.6;margin-top:18px;border-radius:2px}
+.cb-page .body{padding:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cb-page .body i{height:110px;background:var(--color-mist);border-radius:0 12px 12px 12px}
+.cb{position:absolute;left:24px;bottom:24px;width:400px;max-width:calc(100% - 48px);background:#fff;border:1px solid var(--color-grey-200);border-radius:0 16px 16px 16px;padding:24px;box-shadow:0 12px 32px rgba(17,17,17,.12);display:flex;flex-direction:column;gap:12px}
+.cb h4{margin:0;font-family:var(--font-body);font-weight:700;font-size:18px;line-height:1.3;text-transform:none;letter-spacing:0}
+.cb p{margin:0;font-size:15px;line-height:1.5;color:var(--color-grey-600)}
+.cb p a{color:var(--color-burgundy);text-decoration:underline;text-underline-offset:3px}
+.cb .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.cb .row .btn{flex:1 1 0;justify-content:center;min-width:0}
+.cb .choose{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:var(--color-burgundy);text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+.cb .choose:focus-visible{outline:3px solid var(--color-coral);outline-offset:4px}
+.cb-cats{display:flex;flex-direction:column;gap:8px}
+.cb-cat{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--color-grey-200);border-radius:0 12px 12px 12px;cursor:pointer}
+.cb-cat b{display:block;font-size:15px}
+.cb-cat small{display:block;font-size:13px;color:var(--color-grey-600);line-height:1.4;margin-top:2px}
+.cb-cat input{position:absolute;opacity:0;pointer-events:none}
+.cb-cat .box{width:22px;height:22px;border:1.5px solid var(--color-grey-200);border-radius:0 6px 6px 6px;display:grid;place-items:center;background:#fff;transition:background-color .12s,border-color .12s}
+.cb-cat .box svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.cb-cat:has(input:checked){background:var(--color-mist);border-color:var(--color-burgundy)}
+.cb-cat:has(input:checked) .box{background:var(--color-coral);border-color:var(--color-coral)}
+.cb-cat:has(input:checked) .box svg{opacity:1}
+.cb-cat:has(input:disabled){cursor:default}
+.cb-cat:has(input:disabled) .box{background:var(--color-grey-200);border-color:var(--color-grey-200)}
+.cb-cat:has(input:focus-visible){outline:3px solid var(--color-coral);outline-offset:3px}
+.cb-cat .always{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-grey-500)}
+.cb-two{display:grid;grid-template-columns:1fr 1fr}
+.cb-two > div{position:relative}
+.cb-two > div + div{border-left:1px solid var(--color-grey-200)}
+.cb-phone{position:relative;width:300px;height:520px;margin:0 auto;background:#fff;border:1px solid var(--color-grey-200);border-radius:22px;overflow:hidden}
+.cb-phone .hero{background:var(--color-burgundy);height:220px}
+.cb-phone .cb{left:12px;right:12px;bottom:12px;width:auto;max-width:none;padding:20px}
+.cb-phone .cb .row{flex-direction:column}.cb-phone .cb .row .btn{width:100%}
+.cb-tag{position:absolute;left:24px;top:16px;font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-grey-500)}
+.cb-rise{animation:cbRise .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cbRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cb-rise{animation:none}}
+@media (max-width:1000px){.cb-two{grid-template-columns:1fr}.cb-two > div + div{border-left:0;border-top:1px solid var(--color-grey-200)}}
+
 /* ---------- Decisions ---------- */
 .decide{background:var(--color-burgundy);color:#fff;padding:88px 0}
 .decide h2{color:#fff}
@@ -1323,6 +1373,7 @@ footer{padding:40px 0 56px;font-family:var(--font-mono);font-size:11px;text-tran
     <a href="#insight-cards" data-nav>Insight cards <span class="tag tag-soon">Agreed</span></a>
     <a href="#tags" data-nav>Tags &amp; badges <span class="tag tag-soon">Agreed</span></a>
     <a href="#results" data-nav>Result numbers <span class="tag tag-soon">Agreed</span></a>
+    <a href="#cookies" data-nav>Cookie banner <span class="tag tag-review">Review</span></a>
     <a href="#forms" data-nav>Forms <span class="tag tag-soon">Agreed</span></a>
     <a href="#header" data-nav>Header &amp; footer <span class="tag tag-soon">Agreed</span></a>
   </div>
@@ -2259,6 +2310,64 @@ footer{padding:40px 0 56px;font-family:var(--font-mono);font-size:11px;text-tran
   }
   if('IntersectionObserver' in window) new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){o.disconnect();run()}})},{threshold:.5}).observe(band);
   var b=document.querySelector('[data-rn-replay]'); if(b) b.addEventListener('click',run);
+})();
+</script>
+
+
+  <!-- COOKIE BANNER -->
+  <section class="sec" id="cookies">
+    <div class="wrap">
+      <h2>Cookie banner</h2>
+      <p class="lede">Read from dreww.ca on Nov 30, 2026. There isn’t one to restyle: HubSpot’s banner script loads on every page, but it has no banner set up, so no visitor is ever asked.</p>
+
+      <div class="cmp">
+        <div class="cmp-head"><div><h3>What the live site does today</h3><p>Found in the page code, not a legal review.</p></div></div>
+        <div class="cb-alert"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><div><b>No banner, and every tracker loads on the first page view</b><p>HubSpot’s banner code is installed with empty settings (<code>setBannerSettings {}</code>), and Google consent mode is switched on. With no banner, nothing asks first. These load straight away:</p>
+          <div class="cb-trackers"><span class="pt">Google Analytics</span><span class="pt">Google Ads</span><span class="pt">Google Tag Manager</span><span class="pt">Microsoft Clarity</span><span class="pt">Meta pixel</span><span class="pt">LinkedIn Insight</span><span class="pt">HubSpot tracking</span></div>
+          <p style="margin-top:12px">Quebec’s Law 25 expects consent before tracking like this. Whoever handles privacy for Dreww should confirm the setup; the design below is ready for it.</p></div></div>
+      </div>
+
+      <div class="cmp">
+        <div class="cmp-head"><div><h3>Proposed: a card in the corner</h3><p>Bottom left, 400&nbsp;px wide, on every page until someone chooses. It doesn’t cover the page or block scrolling. It rises in once (0.3&nbsp;s), not for reduced motion.</p></div><button class="btn btn--ghost btn--sm" type="button" data-cb-replay>Replay</button></div>
+        <div class="cb-stage"><div class="cb-page"><div class="hero"><i></i><i></i><u></u></div><div class="body"><i></i><i></i><i></i></div></div><div data-cb-slot><div class="cb cb-rise" role="region" aria-label="Cookies"><h4>Your cookie choices</h4><p>We use cookies to measure visits and our ads. The essential ones are always on. <a href="#cookies">Privacy policy</a></p><div class="row"><span class="btn btn--ghost btn--sm">Accept all</span><span class="btn btn--ghost btn--sm">Refuse all</span></div><button class="choose" type="button" data-cb-open>Choose</button></div></div></div>
+        <div class="spec-list"><div><b>Card</b>White, Grey 200 border, cut 16, 24 padding. The one shadow allowed besides the header: it floats over the page</div><div><b>Text</b>Title DM Sans 18, 700. Body 15, Grey 600, with the privacy policy link in burgundy</div><div><b>Choices</b>Accept all and Refuse all: the same button, side by side, equal width. Choose opens the categories</div><div><b>Stays until answered</b>No close X: closing isn’t a choice. Reopened from “Cookie settings” in the footer</div></div>
+      </div>
+
+      <div class="cmp">
+        <div class="cmp-head"><div><h3>Choose, and the phone and French versions</h3><p>Categories use the agreed option cards: everything off except essentials. On a phone the card spans the width with the buttons stacked. The French says <em>témoins</em>, the Office québécois de la langue française term.</p></div></div>
+        <div class="cb-two">
+          <div class="cb-stage" style="min-height:600px"><div class="cb-page"><div class="hero"><i></i><i></i><u></u></div><div class="body"><i></i><i></i><i></i></div></div><div style="position:absolute;left:24px;bottom:24px;width:420px;max-width:calc(100% - 48px)"><div class="cb" style="position:static;width:auto" role="region" aria-label="Cookie settings"><h4>Choose your cookies</h4><div class="cb-cats"><label class="cb-cat"><span><b>Essential</b><small>Keep the site and forms working.</small></span><input type="checkbox" checked disabled><span class="always">Always on</span></label><label class="cb-cat"><span><b>Analytics</b><small>Google Analytics, Microsoft Clarity, HubSpot: how people use the site.</small></span><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></label><label class="cb-cat"><span><b>Advertising</b><small>Meta, LinkedIn, Google Ads: measure and show our ads.</small></span><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></label><label class="cb-cat"><span><b>Functionality</b><small>Remember choices like language.</small></span><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></label></div><div class="row"><span class="btn btn--ghost btn--sm">Save choices</span><span class="btn btn--ghost btn--sm">Accept all</span></div></div></div></div>
+          <div class="cb-stage" style="min-height:600px;display:grid;grid-template-columns:1fr;place-items:center"><div class="cb-phone"><div class="hero"></div><div class="cb " role="region" aria-label="Témoins"><h4>Vos choix de témoins</h4><p>Nous utilisons des témoins pour mesurer nos visites et nos publicités. Les essentiels restent toujours actifs. <a href="#cookies">Politique de confidentialité</a></p><div class="row"><span class="btn btn--ghost btn--sm">Tout accepter</span><span class="btn btn--ghost btn--sm">Tout refuser</span></div><button class="choose" type="button">Choisir</button></div></div></div>
+        </div>
+      </div>
+
+      <div class="cmp">
+        <div class="cmp-head"><div><h3>How it gets built</h3><p>HubSpot’s own banner, set up in Settings → Privacy &amp; consent, then restyled from the theme so it looks like the card above.</p></div></div>
+        <div class="audit-wrap"><table class="audit">
+          <thead><tr><th>What</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>HubSpot’s banner, not custom code</td><td>It keeps a record of each choice, drives Google consent mode, blocks HubSpot tracking until a yes, and has French built in</td></tr>
+            <tr><td>Theme CSS on <code>#hs-banner-parent</code></td><td>Fonts, cut corners, buttons and option cards from the design system; HubSpot’s own colour settings set to ink, burgundy and white</td></tr>
+            <tr><td>Other trackers wait for consent</td><td>Clarity, Meta, LinkedIn and Google Ads fire from Google Tag Manager only after the matching category is accepted</td></tr>
+            <tr><td>“Cookie settings” in the footer</td><td>Reopens the banner (<code>_hsp.push(['showBanner'])</code>) so people can change their mind</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="card-decide">
+        <h3>Your call</h3>
+        <div class="cd-grid">
+          <div><b>Add a banner</b><p>dreww.ca asks nobody today, and seven trackers load on the first view.</p><p class="cd-rec">A card in the bottom-left corner on every page, English and French, until the visitor chooses.</p></div>
+          <div><b>An equal choice</b><p>Most banners make Accept the big button and hide Refuse.</p><p class="cd-rec">Accept all and Refuse all look the same and sit side by side; Choose opens four categories, all off but essentials.</p></div>
+          <div><b>HubSpot’s banner, our look</b><p>A custom banner would need its own consent records and tracker blocking.</p><p class="cd-rec">Turn on HubSpot’s banner and restyle it from the theme; trackers in Tag Manager wait for consent.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+<script>
+(function(){
+  var slot=document.querySelector('[data-cb-slot]'), b=document.querySelector('[data-cb-replay]'); if(!slot||!b) return;
+  b.addEventListener('click',function(){var c=slot.querySelector('.cb');c.classList.remove('cb-rise');void c.offsetWidth;c.classList.add('cb-rise')});
 })();
 </script>
 
