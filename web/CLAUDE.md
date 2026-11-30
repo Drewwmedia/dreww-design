@@ -78,7 +78,11 @@ Header, menu and footer are single theme modules (`hv4-*`), not shared component
 - Result highlight (`.dw-tag--highlight`): coral mono on a coral wash, dark grounds only, one per card.
 - No pills. Screens drawn inside illustrations (ad previews, CRM, calculators) copy the product they show and are outside these rules.
 
-### Imagery
+### Result numbers
+- Three sizes. Case study results: Display (`--dw-fs-display`, 82), burgundy on light, three across with Grey 200 lines between, centred (`.dw-results`). Bands on burgundy, kept as live: 52 (`--dw-fs-figure-band`), white, small DM Sans 14 labels in blush, left aligned (`.dw-results--band`). Reel tiles and proof cards: H2 44 (`.dw-result--card`). White on dark, never coral.
+- Label DM Sans 16, 600. Every result says when and compared with what: a 13px period line under the label (`.dw-result__period`), or one line under a band (`.dw-results__period`). A number without a period doesn't go on the site.
+- The real number is in the HTML. `data-dw-count` counts it up once on scroll (1.4s), never for reduced motion; never ship "+0%".
+- Write `+180%`, `−48%` (true minus), `24×` (never X), `62.3M` / `448K` / `1.5B` (one decimal at most), `$1,875` (French through `frTypo`). Ratings: the number plus the star icon. No tildes: round and say "about" in the label.
 - Five shapes: 9:16 for reels (`.dw-media--reel`), 4:5 for people (`--portrait`), 3:2 for case study and studio photos (`--photo`), 16:9 for video and covers (`--wide`), 1:1 only for round avatars (`.dw-avatar`).
 - Images take their container's cut corner: 12 by default, 16 inside big cards (`--lg`). Circles only for avatars. Round 22 only for the hero reels (`--reel.dw-media--phone`).
 - Always `object-fit: cover`, never fill or stretch. Set the focal point with `--focus` so faces stay in frame.

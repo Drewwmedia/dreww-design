@@ -46,6 +46,7 @@
   --dw-fs-h1:clamp(32px,4.4vw,68px);       /* page hero; long display headlines step down to this */
   --dw-fs-h2l:clamp(32px,4.2vw,62px);      /* case studies and feature sections */
   --dw-fs-h2:clamp(24px,3vw,44px);         /* every other section */
+  --dw-fs-figure-band:clamp(36px,3.6vw,52px); /* result figures in bands on burgundy */
   --dw-fs-h3:clamp(22px,2vw,28px);
   --dw-fs-h4:clamp(18px,1.6vw,22px);
   --dw-fs-h5:clamp(16px,1.4vw,20px);

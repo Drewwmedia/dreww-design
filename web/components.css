@@ -270,6 +270,41 @@
 .dw-example{display:inline-flex;align-items:center;white-space:nowrap;font-family:var(--dw-font-mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--dw-grey-600);background:var(--dw-mist);border-radius:var(--dw-cut-xs);padding:5px 8px}
 .dw-section--mist .dw-example,.dw-on-mist .dw-example{background:var(--dw-white)}
 
+/* ============ Result numbers ============ */
+/* The real number is always in the HTML. Add data-dw-count to count up once on scroll (web/motion.js).
+   Every result says when: put the period in .dw-result__period, or once under a band.
+   <div class="dw-results"><div class="dw-result"><span class="dw-result__n" data-dw-count>+180%</span>
+     <span class="dw-result__label">More paid leads per month</span><span class="dw-result__period">Jan–Sep 2026 vs 2025</span></div>…</div> */
+.dw-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.dw-result{display:flex;flex-direction:column;min-width:0}
+.dw-results > .dw-result{align-items:center;text-align:center;padding:4px var(--dw-space-2xl);border-left:1px solid var(--dw-grey-200)}
+.dw-results > .dw-result:first-child{border-left:0}
+.dw-result__n{font-family:var(--dw-font-display);font-weight:400;font-size:var(--dw-fs-display);line-height:.95;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--dw-burgundy)}
+.dw-result__label{margin-top:10px;font-size:16px;font-weight:600;line-height:1.35;max-width:24ch;color:var(--dw-ink)}
+.dw-result__period{margin-top:var(--dw-space-xs);font-size:13px;line-height:1.4;color:var(--dw-grey-600)}
+.dw-on-burgundy .dw-result__n,.dw-on-ink .dw-result__n,.dw-on-burgundy .dw-result__label,.dw-on-ink .dw-result__label{color:var(--dw-white)}
+.dw-on-burgundy .dw-result__period{color:var(--dw-on-burgundy-muted)}
+.dw-on-ink .dw-result__period{color:var(--dw-on-ink-muted)}
+.dw-on-burgundy .dw-results > .dw-result,.dw-on-ink .dw-results > .dw-result{border-color:var(--dw-on-dark-wash)}
+
+/* Band on burgundy (service pages), kept as live: left aligned, 52, small blush labels, one period line under the band */
+.dw-results--band{gap:var(--dw-space-xl)}
+.dw-results--band > .dw-result{align-items:flex-start;text-align:left;padding:0;border-left:0}
+.dw-results--band .dw-result__n{font-size:var(--dw-fs-figure-band)}
+.dw-results--band .dw-result__label{margin-top:var(--dw-space-sm);font-size:14px;font-weight:400;color:var(--dw-on-burgundy-muted)}
+.dw-results__period{margin:var(--dw-space-xl) 0 0;font-size:13px;color:var(--dw-on-burgundy-muted)}
+
+/* Reel tiles and proof cards: H2 size */
+.dw-result--card .dw-result__n{font-size:var(--dw-fs-h2)}
+.dw-result--card .dw-result__label{margin-top:6px;font-size:14px}
+
+@media (max-width:767px){
+  .dw-results{grid-template-columns:1fr}
+  .dw-results > .dw-result{border-left:0;border-top:1px solid var(--dw-grey-200);padding:var(--dw-space-lg) 0}
+  .dw-results > .dw-result:first-child{border-top:0}
+  .dw-results--band > .dw-result{border-top:0;padding:0}
+}
+
 /* ============ FAQ ============ */
 .dw-faq-layout{display:grid;grid-template-columns:5fr 7fr;gap:var(--dw-space-3xl);align-items:start}
 .dw-faq-layout__head{position:sticky;top:120px}
