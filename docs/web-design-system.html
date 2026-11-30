@@ -1188,6 +1188,52 @@ main{min-width:0}
 .tb-kinds .w{display:flex;flex-wrap:wrap;gap:8px}
 @media (max-width:1000px){.tb-row,.tb-head,.tb-kinds{grid-template-columns:1fr}.tb-head{display:none}.tb-row > div,.tb-kinds > div{border-left:0;border-top:1px solid var(--color-grey-200)}}
 
+
+/* ===== Result numbers ===== */
+.rn-stage{padding:48px 40px;background:#fff}
+.rn-stage.ink{background:#111;color:#fff}.rn-stage.burg{background:var(--color-burgundy);color:#fff}
+.rn-tag{display:block;margin:0 0 20px;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-grey-500)}
+.rn-stage.ink .rn-tag{color:#cfcfcf}.rn-stage.burg .rn-tag{color:#f3dce6}
+.rn-band{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.rn-band > div{padding:4px 32px;border-left:1px solid var(--color-grey-200);text-align:center;display:flex;flex-direction:column;align-items:center}
+.rn-band > div:first-child{border-left:0}
+.rn-stage.ink .rn-band > div,.rn-stage.burg .rn-band > div{border-color:rgba(255,255,255,.2)}
+.rn-n{font-family:var(--font-heading);font-weight:400;line-height:.95;font-variant-numeric:tabular-nums;color:var(--color-burgundy);white-space:nowrap}
+.rn-stage.ink .rn-n,.rn-stage.burg .rn-n{color:#fff}
+.rn-n.xl{font-size:clamp(40px,5.4vw,82px)}.rn-n.l{font-size:clamp(32px,4.2vw,62px)}.rn-n.m{font-size:40px}
+.rn-l{margin-top:10px;font-size:16px;font-weight:600;line-height:1.35;max-width:24ch}
+.rn-c{margin-top:4px;font-size:13px;line-height:1.4;color:var(--color-grey-600)}
+.rn-stage.burg .rn-c{color:#f3dce6}.rn-stage.ink .rn-c{color:#cfcfcf}
+/* live replicas */
+.rn-live .rn-n{font-size:clamp(48px,7vw,101px);line-height:.95}
+.rn-live .rn-l{font-size:17px;max-width:none}
+.rn-live-b .rn-n{font-size:52px}.rn-live-b .rn-l{font-size:14px;font-weight:400;color:rgba(255,255,255,.75)}
+.rn-pair{display:grid;grid-template-columns:1fr}
+.rn-pair > .rn-stage + .rn-stage{border-top:1px solid rgba(255,255,255,.2)}
+.rn-left{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.rn-left > div{display:flex;flex-direction:column}
+.rn-reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.rn-reel{position:relative;aspect-ratio:9/14;border-radius:0 12px 12px 12px;overflow:hidden;background:#111}
+.rn-reel img{width:100%;height:100%;object-fit:cover;display:block;opacity:.55}
+.rn-reel > div{position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-direction:column}
+.rn-reel .rn-n{color:#fff;font-size:44px}
+.rn-reel .rn-l{color:#fff;font-size:14px;margin-top:6px}
+.rn-reel .lv-l{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;color:#f6b5ab;margin-top:6px}
+.rn-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rn-card{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.12);border-radius:0 16px 16px 16px;padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.rn-card .pt{margin-bottom:12px}
+.rn-replay{all:unset;cursor:pointer;margin-top:20px;display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-burgundy)}
+.rn-replay:focus-visible{outline:3px solid var(--color-coral);outline-offset:4px}
+.rn-fmt{width:100%;border-collapse:collapse;font-size:15px}
+.rn-fmt th{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--color-grey-500);text-align:left;padding:12px 20px;border-bottom:1px solid var(--color-grey-200)}
+.rn-fmt td{padding:14px 20px;border-bottom:1px solid var(--color-grey-200);vertical-align:top}
+.rn-fmt tr:last-child td{border-bottom:0}
+.rn-fmt td:nth-child(2),.rn-fmt td:nth-child(3){font-family:var(--font-heading);font-size:24px;white-space:nowrap}
+.rn-fmt .was{color:#da1e28;text-decoration:line-through;text-decoration-thickness:1px}
+.rn-fmt small{display:block;color:var(--color-grey-500);font-size:12px;margin-top:4px;font-family:var(--font-body)}
+@media (max-width:1000px){.rn-pair,.rn-left,.rn-cards{grid-template-columns:1fr}.rn-reels{grid-template-columns:1fr 1fr}}
+@media (max-width:767px){.rn-band{grid-template-columns:1fr}.rn-band > div{border-left:0;border-top:1px solid var(--color-grey-200);padding:20px 0}.rn-band > div:first-child{border-top:0}.rn-stage{padding:32px 16px}}
+
 /* ---------- Decisions ---------- */
 .decide{background:var(--color-burgundy);color:#fff;padding:88px 0}
 .decide h2{color:#fff}
@@ -1276,6 +1322,7 @@ footer{padding:40px 0 56px;font-family:var(--font-mono);font-size:11px;text-tran
     <a href="#cards" data-nav>Cards <span class="tag tag-soon">Agreed</span></a>
     <a href="#insight-cards" data-nav>Insight cards <span class="tag tag-soon">Agreed</span></a>
     <a href="#tags" data-nav>Tags &amp; badges <span class="tag tag-soon">Agreed</span></a>
+    <a href="#results" data-nav>Result numbers <span class="tag tag-review">Review</span></a>
     <a href="#forms" data-nav>Forms <span class="tag tag-soon">Agreed</span></a>
     <a href="#header" data-nav>Header &amp; footer <span class="tag tag-soon">Agreed</span></a>
   </div>
@@ -2125,6 +2172,97 @@ footer{padding:40px 0 56px;font-family:var(--font-mono);font-size:11px;text-tran
       </div>
     </div>
   </section>
+
+
+  <!-- RESULT NUMBERS -->
+  <section class="sec" id="results">
+    <div class="wrap">
+      <h2>Result numbers</h2>
+      <p class="lede">The big figures that prove the work: case study results, service page bands, reel views and proof cards. Read from 31 live pages: 14 sizes from 30 to 115&nbsp;px, numbers in burgundy, white and coral, and labels in four styles. The figures below are ERCO’s and the Always-On Social page’s, as published.</p>
+
+      <p class="sub">Case study results</p>
+      <div class="cmp">
+        <div class="cmp-head"><div><h3>Live: three results under the hero</h3><p>Anton at 101&nbsp;px, bigger than anything else on the site. The page loads with “+0%” and counts up, so search engines and AI assistants read zeros.</p></div></div>
+        <div class="rn-stage rn-live"><div class="rn-band"><div><span class="rn-n ">+180%</span><span class="rn-l">More paid leads per month</span></div><div><span class="rn-n ">−48%</span><span class="rn-l">Lower customer acquisition cost</span></div><div><span class="rn-n ">24×</span><span class="rn-l">Average ROAS</span></div></div></div>
+      </div>
+      <div class="cmp">
+        <div class="cmp-head"><div><h3>Proposed: Display size, with the period</h3><p>The Display size (82), the largest on the type scale. A short line under each label says over what period; the real number is in the page and counts up once when it scrolls into view.</p></div></div>
+        <div class="rn-stage"><div class="rn-band" data-rn-band><div><span class="rn-n xl" data-rn-count="+180%">+180%</span><span class="rn-l">More paid leads per month</span><span class="rn-c">First 9 months vs the year before · example period</span></div><div><span class="rn-n xl" data-rn-count="−48%">−48%</span><span class="rn-l">Lower cost per acquisition</span><span class="rn-c">Same period · example</span></div><div><span class="rn-n xl" data-rn-count="24×">24×</span><span class="rn-l">Average return on ad spend</span><span class="rn-c">Same period · example</span></div></div>
+        <button class="rn-replay" type="button" data-rn-replay>Replay count-up</button></div>
+        <div class="spec-list"><div><b>Figure</b>Anton, Display size (82, 40 on phone), burgundy on light, white on dark, tabular figures</div><div><b>Label</b>DM Sans 16, 600, ink or white, 24 characters a line at most</div><div><b>Period</b>DM Sans 13, Grey 600 (blush on burgundy): when, and compared with what</div><div><b>Layout</b>Three across with Grey 200 lines between, centred; stacked on phone</div></div>
+      </div>
+
+      <p class="sub">On burgundy: service page results</p>
+      <div class="cmp">
+        <div class="cmp-head"><div><h3>Live vs proposed</h3><p>Live, labels are white at 75%, which the colour rules don’t allow. Proposed: the H2 large size (62), white labels and a blush period line.</p></div></div>
+        <div class="rn-pair">
+          <div class="rn-stage burg rn-live-b"><span class="rn-tag">Live</span><div class="rn-left"><div><span class="rn-n ">62.3M</span><span class="rn-l">Social views</span></div><div><span class="rn-n ">448K</span><span class="rn-l">Engagements</span></div><div><span class="rn-n ">+17.8K</span><span class="rn-l">Net new followers</span></div></div></div>
+          <div class="rn-stage burg"><span class="rn-tag">Proposed</span><div class="rn-left"><div><span class="rn-n l">62.3M</span><span class="rn-l">Social views</span><span class="rn-c">Last 12 months · example</span></div><div><span class="rn-n l">448K</span><span class="rn-l">Engagements</span><span class="rn-c">Same period · example</span></div><div><span class="rn-n l">+17.8K</span><span class="rn-l">Net new followers</span><span class="rn-c">Same period · example</span></div></div></div>
+        </div>
+      </div>
+
+      <p class="sub">On media and in cards</p>
+      <div class="cmp">
+        <div class="cmp-head"><div><h3>Reel tiles and proof cards</h3><p>Reel tiles keep the number over the video; the label moves from light-coral mono to the standard label. Proof cards on dark take the card size (40) with the result highlight tag above.</p></div></div>
+        <div class="rn-stage ink">
+          <div class="rn-reels">
+            <div class="rn-reel"><img src="img/prime-video-reel.jpg" alt=""><div><span class="rn-tag" style="margin:0 0 8px">Live</span><span class="rn-n" style="font-size:44px">464M</span><span class="lv-l">Video views</span></div></div>
+            <div class="rn-reel"><img src="img/prime-video-reel.jpg" alt=""><div><span class="rn-tag" style="margin:0 0 8px">Proposed</span><span class="rn-n">464M</span><span class="rn-l">Video views</span></div></div>
+            <div class="rn-reel"><img src="img/prime-video-reel.jpg" alt=""><div><span class="rn-tag" style="margin:0 0 8px">Proposed</span><span class="rn-n">62.3M</span><span class="rn-l">Video views</span></div></div>
+            <div class="rn-reel"><img src="img/prime-video-reel.jpg" alt=""><div><span class="rn-tag" style="margin:0 0 8px">Proposed</span><span class="rn-n">50M</span><span class="rn-l">Video views</span></div></div>
+          </div>
+          <div class="rn-cards" style="margin-top:32px">
+            <div class="rn-card"><span class="pt pt--hi">Best month on record</span><span class="rn-n m">September 2026</span><span class="rn-l">Paid leads, example</span></div>
+            <div class="rn-card"><span class="pt pt--hi">Same period</span><span class="rn-n m">40.2M</span><span class="rn-l">TikTok views</span><span class="rn-c">Jan–Sep 2026 · example</span></div>
+            <div class="rn-card"><span class="rn-n m">564</span><span class="rn-l">Deals stuck in a “to sort” stage</span><span class="rn-c">At the audit · example</span></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="sub">Writing numbers</p>
+      <div class="cmp">
+        <div class="cmp-head"><div><h3>One way to write each kind</h3><p>The live site already writes most of these right. Struck through: the two exceptions found live. A dash: nothing wrong found, the rule is written down so it stays that way.</p></div></div>
+        <div class="audit-wrap"><table class="rn-fmt"><thead><tr><th>Kind</th><th>Seen</th><th>Write</th><th>Rule</th></tr></thead><tbody><tr><td>Increase</td><td><span style="color:#737373">—</span></td><td>+180%</td><td>Plus sign, no space</td></tr><tr><td>Decrease</td><td><span style="color:#737373">—</span></td><td>−48%</td><td>True minus (U+2212), never a hyphen</td></tr><tr><td>Multiple</td><td><span class="was">~3X</span></td><td>3×</td><td>The × sign, never a letter X; no tilde: round it and say “about” in the label</td></tr><tr><td>Large counts</td><td><span style="color:#737373">—</span></td><td>62.3M</td><td>K, M and B, one decimal at most, no space</td></tr><tr><td>Money</td><td><span style="color:#737373">—</span></td><td>$1,875</td><td>Thousands comma in English. French: 1&nbsp;875&nbsp;$ through frTypo()</td></tr><tr><td>Rating</td><td><span class="was">4.8★</span></td><td>4.8</td><td>The star sits beside the number as the star icon, not a text character</td></tr></tbody></table></div>
+      </div>
+
+      <div class="cmp">
+        <div class="cmp-head"><div><h3>What the live site does today</h3><p>31 pages. Calculator results and the origin-story years are left out: one is a tool, the other dates.</p></div></div>
+        <div class="audit-wrap"><table class="audit">
+          <thead><tr><th>What</th><th>Today</th><th>Agreed rule it meets</th></tr></thead>
+          <tbody>
+            <tr><td>Sizes</td><td>14: 30, 34, 37, 38, 40, 44, 45, 52, 55, 63, 76, 86, 101, 115</td><td class="new">Three, from the type scale: Display 82, H2 large 62, card 40</td></tr>
+            <tr><td>Colour</td><td>Burgundy, white, and coral on dark cards</td><td class="new">Burgundy on light, white on dark. Coral stays for eyebrows and the one highlight</td></tr>
+            <tr><td>Labels</td><td>DM Sans 17 600 ink; 14 white at 75%; 13 white at 75%; Plex Mono 11 light coral</td><td class="new">One: DM Sans 16 600, ink or white</td></tr>
+            <tr><td>Period and source</td><td>Not shown; “Average ROAS” over what?</td><td class="new">Never: invented numbers. Every result says when, and against what</td></tr>
+            <tr><td>Count-up</td><td>HTML says +0% until the script runs</td><td class="new">Real number in the HTML; counts up once, 1.4&nbsp;s, off for reduced motion</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="card-decide">
+        <h3>Your call</h3>
+        <div class="cd-grid">
+          <div><b>Three sizes</b><p>14 sizes today; the case study figure at 101 outsizes every heading.</p><p class="cd-rec">Display 82 for the case study results, H2 large 62 for bands and reels, 40 in cards. Burgundy on light, white on dark, never coral.</p></div>
+          <div><b>Say when</b><p>No result says over what period or compared with what.</p><p class="cd-rec">A 13&nbsp;px line under every label: the period and the comparison. Numbers without one don’t go on the site.</p></div>
+          <div><b>Count-up that reads right</b><p>The page ships “+0%” and fills it in with JavaScript.</p><p class="cd-rec">Keep the count-up, but the real number lives in the HTML; it counts once on scroll and is off for reduced motion.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+<script>
+(function(){
+  var band=document.querySelector('[data-rn-band]'); if(!band) return;
+  var els=[].slice.call(band.querySelectorAll('[data-rn-count]'));
+  function parse(t){var m=t.match(/^([^\d]*)([\d.,]+)(.*)$/);return m?{pre:m[1],n:parseFloat(m[2].replace(/,/g,'')),dec:(m[2].split('.')[1]||'').length,post:m[3]}:null}
+  function run(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    els.forEach(function(el){var f=el.getAttribute('data-rn-count'),p=parse(f);if(!p)return;var t0=performance.now(),d=1400;
+      (function tick(now){var k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=p.pre+(p.n*e).toFixed(p.dec)+p.post;if(k<1)requestAnimationFrame(tick);else el.textContent=f})(t0);});
+  }
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){o.disconnect();run()}})},{threshold:.5}).observe(band);
+  var b=document.querySelector('[data-rn-replay]'); if(b) b.addEventListener('click',run);
+})();
+</script>
 
   <!-- FORMS -->
   <section class="sec" id="forms">
