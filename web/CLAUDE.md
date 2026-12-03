@@ -133,6 +133,19 @@ Header, menu and footer are single theme modules (`hv4-*`), not shared component
 - Burgundy hero → proof (logos or reviews) → content alternating white and mist → at most one burgundy or ink band, never next to the hero or Final CTA → FAQ → Final CTA → footer. Nothing after the ask.
 - Two sections of the same kind (the four services) share a ground with a Grey 200 line between them (`.dw-section--rule`).
 
+### Page templates
+- Every page uses one of nine templates; a new page picks one and fills it, it never gets its own layout. Brand kit is the one exception.
+- 1 Homepage: burgundy hero → services → reviews → insights → Dreww News (the one burgundy band) → Instagram (mist) → FAQ → Final CTA.
+- 2 Service (every service, built like Lead Generation): burgundy hero with client logos → what it is → quote → how it works (the one ink band) → setup steps → is it for you → case study (white) → FAQ → Final CTA.
+- 3 Case study: burgundy hero with results → challenge → what we did → ad to deal → results → about the client + tool → related → Final CTA.
+- 4 Article (insight posts and press releases): white header with the topic bar → reading column with the side column → more from Insights → Final CTA.
+- 5 Hub (Insights, Press releases, Case studies, Guides, Authors, Clients): header → featured → grid with filters → FAQ if any → Final CTA. Reading hubs get the white header, selling hubs (Case studies, Clients) the burgundy one.
+- 6 Company (About, Origin story, Culture): burgundy, following the About page redesign; the one-dark-band rule doesn't apply. Ends on the Final CTA.
+- 7 Book a call: burgundy hero with the form inside → logos → reviews. No Final CTA: the form is the ask.
+- 8 Tool: burgundy hero → inputs and result → what it means → FAQ → Final CTA.
+- 9 Plain page (Contact, Privacy, Terms, Data request): white header → reading column or form. Contact keeps its short CTA to Book a call; legal pages end on the text.
+- Three heroes only: burgundy (pages that sell, company pages), white header with the topic bar (reading pages), plain (contact, legal). The coral highlight phrase stays on the homepage hero and the Final CTA.
+
 ### Never
 1. Short dash lines before eyebrows or above headings.
 2. Rounded corners all round, or pills (except circles and the hero reels).
