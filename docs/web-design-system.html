@@ -863,6 +863,28 @@ main{min-width:0}
 .pg-legend i{width:14px;height:14px;border:1px solid var(--color-grey-200);display:inline-block}
 @media (max-width:1000px){.pg-row{grid-template-columns:1fr 1fr}}
 
+/* Page template viewer */
+.tv-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:16px 20px;border-bottom:1px solid var(--color-grey-200)}
+.tv-tab{font:500 11px/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;padding:10px 12px;border:0;border-radius:0 8px 8px 8px;background:var(--color-mist);color:var(--color-ink,#111);cursor:pointer}
+.tv-tab:hover{color:var(--color-burgundy)}
+.tv-tab[aria-selected="true"]{background:#111;color:#fff}
+.tv-tab:focus-visible{outline:2px solid #ee7464;outline-offset:2px}
+.tv-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;padding:24px 20px}
+.tv-live{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:16px}
+.tv-shot{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tv-links{display:flex;gap:12px;font-size:12px}
+.tv-links a{color:var(--color-burgundy)}
+.tv-frame{height:680px;overflow-y:auto;border:1px solid var(--color-grey-200);border-radius:0 8px 8px 8px;background:var(--color-mist)}
+.tv-frame img{display:block;width:100%;height:auto}
+.tv-side{display:flex;flex-direction:column;gap:12px}
+.tv-side h4{margin:0;font:500 11px/1.2 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--color-burgundy)}
+.tv-side ul{margin:4px 0 0;padding-left:18px;font-size:13px;line-height:1.5;color:var(--color-grey-600)}
+.tv-side li+li{margin-top:6px}
+.tv-side li b{color:#111;font-weight:600}
+.tv-verdict{font:500 11px/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;align-self:flex-start;padding:6px 8px;border-radius:0 4px 4px 4px;background:var(--color-mist);color:var(--color-grey-600)}
+.tv-verdict.chg{background:#f3eaee;color:var(--color-burgundy)}
+@media (max-width:1000px){.tv-body{grid-template-columns:1fr}.tv-live{grid-auto-flow:row}.tv-frame{height:480px}}
+
 
 /* ===== Grid & breakpoints ===== */
 .gr-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -1435,6 +1457,7 @@ footer{padding:40px 0 56px;font-family:var(--font-mono);font-size:11px;text-tran
     <a href="#marquee" data-nav>Logo marquee <span class="tag tag-soon">Agreed</span></a>
     <a href="#cta" data-nav>Final CTA <span class="tag tag-soon">Agreed</span></a>
     <a href="#rhythm" data-nav>Section rhythm <span class="tag tag-soon">Agreed</span></a>
+    <a href="#templates" data-nav>Page templates <span class="tag tag-soon">Agreed</span></a>
   </div>
 </nav>
 
@@ -2753,6 +2776,99 @@ footer{padding:40px 0 56px;font-family:var(--font-mono);font-size:11px;text-tran
     </div>
   </section>
 
+  <!-- PAGE TEMPLATES -->
+  <section class="sec" id="templates">
+    <div class="wrap">
+      <h2>Page templates</h2>
+      <p class="lede">The page types dreww.ca is built from. Read from every English page in the sitemap: 80 pages, 13 kinds of page, four kinds of hero. French pages mirror the English ones.</p>
+
+      <div class="cmp">
+        <div class="cmp-head"><div><h3>Every page type today</h3><p>Desktop, December 3, 2026. Each one opened on the live site.</p></div></div>
+        <div class="audit-wrap"><table class="audit">
+          <thead><tr><th>Page type</th><th>Pages</th><th>Hero today</th><th>Ends on</th></tr></thead>
+          <tbody>
+            <tr><td>Homepage</td><td>1</td><td>Burgundy</td><td>Final CTA, then the Instagram feed</td></tr>
+            <tr><td>Services overview</td><td>1</td><td>Burgundy</td><td>FAQ, Final CTA</td></tr>
+            <tr><td>Service page</td><td>2</td><td>Burgundy, built two different ways</td><td>FAQ, Final CTA</td></tr>
+            <tr><td>Case study</td><td>7</td><td>Burgundy</td><td>Related, Final CTA</td></tr>
+            <tr><td>Insight post</td><td>10</td><td>White, with the topic bar and a side column</td><td>More from Insights, Final CTA</td></tr>
+            <tr><td>Press release</td><td>41</td><td>White, same as insight posts</td><td>From Insights, Final CTA</td></tr>
+            <tr><td>Hubs: Insights, Press releases, Case studies, Guides, Authors, Clients</td><td>6 + 2 author pages</td><td>White on Insights, Press, Guides and Authors; burgundy on Case studies and Clients</td><td>Final CTA; on Insights a burgundy band sits right above it</td></tr>
+            <tr><td>Company: About, Origin story, Culture</td><td>3</td><td>Dark photo</td><td>About: burgundy Instagram band, then Final CTA. Culture: the Instagram band, no Final CTA</td></tr>
+            <tr><td>Book a call</td><td>1</td><td>Burgundy, with the form in the hero</td><td>Reviews, no Final CTA</td></tr>
+            <tr><td>Contact</td><td>1</td><td>White</td><td>A short Final CTA</td></tr>
+            <tr><td>Tool: Lead value calculator</td><td>1</td><td>Burgundy</td><td>FAQ, Final CTA</td></tr>
+            <tr><td>Legal: Privacy, Terms, Data request</td><td>3</td><td>White</td><td>The text, no Final CTA</td></tr>
+            <tr><td>Brand kit</td><td>1</td><td>Its own design</td><td>Its own closer</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="cmp" id="tv">
+        <div class="cmp-head"><div><h3>Live pages next to the proposed template</h3><p>Pick a template. On the left, the real pages on dreww.ca today, captured December 3 at desktop width; scroll inside each to read the whole page. On the right, the template they move to and what changes.</p></div></div>
+        <div class="tv-tabs" role="tablist" aria-label="Page templates"></div>
+        <div class="tv-body">
+          <div><p class="pg-name" style="margin:0 0 12px;color:var(--color-burgundy)">Live today</p><div class="tv-live"></div></div>
+          <div class="tv-side"></div>
+        </div>
+        <div class="spec-list" style="grid-template-columns:repeat(3,1fr)"><div><b>Burgundy hero</b>Pages that sell (homepage, service, case study, tool, Book a call, Case studies and Clients hubs) and the company pages</div><div><b>White header</b>Reading pages: articles and the Insights, Press, Guides and Authors hubs, with the topic bar</div><div><b>Plain</b>Contact and legal: white, the reading column, nothing else above the fold</div></div>
+      </div>
+<script>
+(function(){
+  const T=[
+    {n:'Homepage',v:1,shots:[['home','Homepage','/']],
+     st:[['b',56,'Burgundy hero'],['w',28,'Services'],['w r',28,'Reviews'],['m',28,'Insights'],['b',30,'Dreww News'],['m',28,'Instagram'],['w',28,'FAQ'],['k',36,'Final CTA']],
+     ch:['<b>Instagram moves above the FAQ.</b> Today it sits after the Final CTA, so the ask isn’t last (agreed in Section rhythm).','<b>Instagram goes mist.</b> Dreww News stays the one burgundy band.']},
+    {n:'Service',v:1,shots:[['service-leadgen','Lead Generation','/services/lead-generation'],['service-aos','Always-On Social','/services/always-on-social-media']],
+     st:[['b',56,'Burgundy hero + logos'],['w',26,'What it is'],['m',26,'Quote'],['k',34,'How it works'],['w',26,'Setup steps'],['m',26,'Is it for you'],['w',26,'Case study'],['m',26,'FAQ'],['k',36,'Final CTA']],
+     ch:['<b>One build for every service.</b> Always-On moves to the Lead Generation modules; E-commerce and User Acquisition pages use the same when they ship.','<b>One dark band:</b> How it works. Always-On has three today.','<b>Case study goes white.</b>','<b>Hero highlight goes white.</b> “Signed deals” is coral today; the highlight is for the homepage and the Final CTA only.']},
+    {n:'Case study',v:0,shots:[['casestudy','Erco','/case-studies/erco-lead-generation']],
+     st:[['b',56,'Burgundy hero + results'],['w',26,'Challenge'],['w r',26,'What we did'],['w r',26,'Ad to deal'],['k',30,'Results'],['m',26,'About + tool'],['w',26,'Related'],['k',36,'Final CTA']],
+     ch:['<b>Keep.</b> The case study already follows the template; all seven use it.']},
+    {n:'Article',v:0,shots:[['article-insight','Insight post','/insights/chatgpt-ads-limited-marketing-budget'],['article-press','Press release','/press-releases/julien-hudon-joins-dreww']],
+     st:[['w',56,'White header, topic bar'],['w r',90,'Reading column + side column'],['m',30,'More from Insights'],['k',36,'Final CTA']],
+     ch:['<b>Keep.</b> Insight posts and press releases already share the template.','Older posts move to the agreed long-form spacing (already on the to-do list).']},
+    {n:'Hub',v:1,shots:[['hub-insights','Insights','/insights'],['hub-casestudies','Case studies','/case-studies']],
+     st:[['w',56,'Header (white or burgundy)'],['w r',40,'Featured'],['m',40,'Grid + filters'],['w',28,'FAQ, if any'],['k',36,'Final CTA']],
+     ch:['<b>Our authors goes mist.</b> Today it’s burgundy, right against the Final CTA.','Reading hubs (Insights, Press, Guides, Authors) keep the white header; selling hubs (Case studies, Clients) keep burgundy.']},
+    {n:'Company',v:1,shots:[['company-about','About','/about'],['company-culture','Culture','/culture']],
+     st:[['b',56,'Burgundy hero'],['w',30,'Light section'],['b',34,'Burgundy band'],['m',30,'Light section'],['b',34,'Burgundy band'],['w',30,'Light section'],['k',36,'Final CTA']],
+     ch:['<b>Being redesigned in burgundy.</b> About, Origin story and Culture follow the <a href="https://claude.ai/artifact/LtTa5aMmdehxQYhRGAdfaf" target="_blank" rel="noopener">About page redesign</a>; that build sets this template.','<b>Burgundy and light take turns.</b> A light section follows the hero, most of the time; the one-dark-band rule doesn’t apply to company pages.','<b>Every company page ends on the Final CTA.</b> Culture has none today.']},
+    {n:'Book a call',v:0,shots:[['bookcall','Book a call','/book-call']],
+     st:[['b',72,'Burgundy hero, form inside'],['m',30,'Logos'],['w',30,'Reviews']],
+     ch:['<b>Keep.</b> The form is the ask, so there’s no Final CTA.']},
+    {n:'Tool',v:1,shots:[['tool','Lead value calculator','/tools/lead-value-calculator']],
+     st:[['b',44,'Burgundy hero'],['w',56,'Inputs + result'],['m',30,'What it means'],['w',28,'FAQ'],['k',36,'Final CTA']],
+     ch:['<b>Hero highlight goes white.</b> “Worth to you?” is coral today.','Otherwise keep: it’s the template future tools copy.']},
+    {n:'Plain page',v:0,shots:[['plain-contact','Contact','/contact'],['plain-privacy','Privacy policy','/privacy-policy']],
+     st:[['w',44,'White header'],['w r',90,'Reading column or form']],
+     ch:['<b>Keep.</b> Contact keeps its short CTA to Book a call; legal pages end on the text.']}
+  ];
+  const root=document.getElementById('tv'); if(!root) return;
+  const tabs=root.querySelector('.tv-tabs'), live=root.querySelector('.tv-live'), side=root.querySelector('.tv-side');
+  T.forEach((t,i)=>{const b=document.createElement('button');b.className='tv-tab';b.type='button';b.setAttribute('role','tab');b.textContent=(i+1)+' · '+t.n;b.onclick=()=>show(i);tabs.appendChild(b);});
+  function show(i){
+    const t=T[i];
+    [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+    live.innerHTML=t.shots.map(([f,l,u])=>'<div class="tv-shot"><span class="pg-name" title="'+l+'">'+l+'</span><div class="tv-frame" tabindex="0" aria-label="'+l+', full page"><img src="img/templates/'+f+'.jpg" alt="The live '+l+' page on dreww.ca, top to bottom" loading="lazy"></div><span class="tv-links"><a href="img/templates/'+f+'.jpg" target="_blank" rel="noopener">Full size ↗</a><a href="https://dreww.ca'+u+'" target="_blank" rel="noopener">Live page ↗</a></span></div>').join('');
+    side.innerHTML='<div class="pg prop"><span class="pg-name">Proposed · '+t.n+'</span><div class="pg-stack">'+t.st.map(([c,h,l])=>'<div class="'+c+'" style="height:'+h+'px">'+l+'</div>').join('')+'</div></div>'
+      +'<span class="tv-verdict'+(t.v?' chg':'')+'">'+(t.v?'Changes':'Keep as is')+'</span><div><h4>What changes</h4><ul>'+t.ch.map(c=>'<li>'+c+'</li>').join('')+'</ul></div>';
+  }
+  show(0);
+})();
+</script>
+
+      <div class="card-decide">
+        <h3>Page templates · agreed</h3>
+        <div class="cd-grid">
+          <div><b>Nine templates, three heroes</b><p>13 kinds of page and four hero styles, chosen page by page.</p><p class="cd-rec">Nine templates, each with a fixed hero, section order and ending. A new page picks one. Heroes: burgundy, white header, plain.</p></div>
+          <div><b>One service template</b><p>Lead Generation and Always-On do the same job with two module sets. Always-On runs three dark bands.</p><p class="cd-rec">Both move to the Lead Generation build. One dark band (How it works); the case study goes white.</p></div>
+          <div><b>Every page ends on the ask</b><p>Culture ends on the Instagram band. On the Insights hub a burgundy band sits right against the Final CTA.</p><p class="cd-rec">Culture gets a Final CTA in the company redesign. Our authors goes mist. Only Book a call and legal pages skip the Final CTA.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- DECISIONS -->
   <section class="decide" id="decisions">
     <div class="wrap">
@@ -2849,6 +2965,9 @@ footer{padding:40px 0 56px;font-family:var(--font-mono);font-size:11px;text-tran
         <div class="q"><h3>Cookie banner: a white corner card, an equal choice</h3>
           <p>dreww.ca had none: HubSpot’s banner script with empty settings, and seven trackers loading on the first view. Agreed: HubSpot’s banner, opt-in, English and French, restyled as a white card bottom-left (cut 16, the second shadow on the site, shared with the app). Accept all and Refuse all are the same burgundy ghost button; Choose opens four categories, all off but Essential. No close X; “Cookie settings” in the footer reopens it. Agreed Nov 30, 2026.</p>
           <p class="todo">To do: privacy owner confirms the setup · turn on the banner in HubSpot (opt-in, EN/FR, Accept all, Decline all, Cookie settings) · import hubspot-cookie-banner.css in the theme · Tag Manager: Clarity, Meta, LinkedIn and Google Ads wait for consent · “Cookie settings” link in the footer · clear the stale cookies-* and TikTok cookies</p></div>
+        <div class="q"><h3>Page templates: nine, each with a fixed shape</h3>
+          <p>80 English pages, 13 kinds of page, four hero styles chosen page by page. Agreed: nine templates (homepage, service, case study, article, hub, company, Book a call, tool, plain page), each with a fixed hero, section order and ending; a new page picks one. Three heroes: burgundy for pages that sell and company pages, a white header with the topic bar for reading pages, plain for contact and legal. Every page ends on the Final CTA except Book a call and legal. Company pages follow the burgundy About redesign, alternating burgundy and light. A light section follows a burgundy hero most of the time. Agreed Dec 3, 2026.</p>
+          <p class="todo">To do: Always-On onto the Lead Generation build (one dark band, case study white) · E-commerce and User Acquisition pages on the service template · build the burgundy company pages from the About redesign, Culture with a Final CTA · Insights hub “Our authors” to mist · homepage Instagram above the FAQ, on mist · hero highlight to white on Lead Generation and the calculator</p></div>
       </div>
     </div>
   </section>
