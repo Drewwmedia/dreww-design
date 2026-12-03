@@ -140,10 +140,11 @@ Header, menu and footer are single theme modules (`hv4-*`), not shared component
 - 3 Case study: burgundy hero with results → challenge → what we did → ad to deal → results → about the client + tool → related → Final CTA.
 - 4 Article (insight posts and press releases): white header with the topic bar → reading column with the side column → more from Insights → Final CTA.
 - 5 Hub (Insights, Press releases, Case studies, Guides, Authors, Clients): header → featured → grid with filters → FAQ if any → Final CTA. Reading hubs get the white header, selling hubs (Case studies, Clients) the burgundy one.
-- 6 Company (About, Origin story, Culture): burgundy, following the About page redesign; the one-dark-band rule doesn't apply. Ends on the Final CTA.
+- 6 Company (About, Origin story, Culture): burgundy, following the About page redesign. Burgundy and light sections take turns, so the one-dark-band rule doesn't apply. Ends on the Final CTA.
 - 7 Book a call: burgundy hero with the form inside → logos → reviews. No Final CTA: the form is the ask.
 - 8 Tool: burgundy hero → inputs and result → what it means → FAQ → Final CTA.
 - 9 Plain page (Contact, Privacy, Terms, Data request): white header → reading column or form. Contact keeps its short CTA to Book a call; legal pages end on the text.
+- A burgundy hero is followed by a light section (white or mist) most of the time. Break it only with a reason.
 - Three heroes only: burgundy (pages that sell, company pages), white header with the topic bar (reading pages), plain (contact, legal). The coral highlight phrase stays on the homepage hero and the Final CTA.
 
 ### Never
