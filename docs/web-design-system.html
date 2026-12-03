@@ -863,6 +863,28 @@ main{min-width:0}
 .pg-legend i{width:14px;height:14px;border:1px solid var(--color-grey-200);display:inline-block}
 @media (max-width:1000px){.pg-row{grid-template-columns:1fr 1fr}}
 
+/* Page template viewer */
+.tv-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:16px 20px;border-bottom:1px solid var(--color-grey-200)}
+.tv-tab{font:500 11px/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;padding:10px 12px;border:0;border-radius:0 8px 8px 8px;background:var(--color-mist);color:var(--color-ink,#111);cursor:pointer}
+.tv-tab:hover{color:var(--color-burgundy)}
+.tv-tab[aria-selected="true"]{background:#111;color:#fff}
+.tv-tab:focus-visible{outline:2px solid #ee7464;outline-offset:2px}
+.tv-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;padding:24px 20px}
+.tv-live{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:16px}
+.tv-shot{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tv-links{display:flex;gap:12px;font-size:12px}
+.tv-links a{color:var(--color-burgundy)}
+.tv-frame{height:680px;overflow-y:auto;border:1px solid var(--color-grey-200);border-radius:0 8px 8px 8px;background:var(--color-mist)}
+.tv-frame img{display:block;width:100%;height:auto}
+.tv-side{display:flex;flex-direction:column;gap:12px}
+.tv-side h4{margin:0;font:500 11px/1.2 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--color-burgundy)}
+.tv-side ul{margin:4px 0 0;padding-left:18px;font-size:13px;line-height:1.5;color:var(--color-grey-600)}
+.tv-side li+li{margin-top:6px}
+.tv-side li b{color:#111;font-weight:600}
+.tv-verdict{font:500 11px/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;align-self:flex-start;padding:6px 8px;border-radius:0 4px 4px 4px;background:var(--color-mist);color:var(--color-grey-600)}
+.tv-verdict.chg{background:#f3eaee;color:var(--color-burgundy)}
+@media (max-width:1000px){.tv-body{grid-template-columns:1fr}.tv-live{grid-auto-flow:row}.tv-frame{height:480px}}
+
 
 /* ===== Grid & breakpoints ===== */
 .gr-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -2782,37 +2804,59 @@ footer{padding:40px 0 56px;font-family:var(--font-mono);font-size:11px;text-tran
         </table></div>
       </div>
 
-      <div class="cmp">
-        <div class="cmp-head"><div><h3>Where pages of the same type drift apart</h3><p>Each column is a live page from top to bottom. Red outlines mark what breaks a rule already agreed.</p></div></div>
-        <div style="padding:28px 24px">
-          <div class="pg-row">
-            <div class="pg"><span class="pg-name">Lead Generation</span><div class="pg-stack"><div class="b" style="height:64px">Hero with client logos</div><div class="w" style="height:30px">What it is</div><div class="m" style="height:30px">Quote</div><div class="k" style="height:40px">How it works</div><div class="w" style="height:30px">Setup steps</div><div class="m" style="height:30px">Is it for you</div><div class="b" style="height:32px">Case study</div><div class="w" style="height:30px">FAQ</div><div class="k" style="height:36px">Final CTA</div></div><p class="pg-note">One module set (svc).</p></div>
-            <div class="pg"><span class="pg-name">Always-On Social</span><div class="pg-stack"><div class="b" style="height:52px">Hero</div><div class="b" style="height:24px">Client logos</div><div class="k x" style="height:30px">The problem</div><div class="m" style="height:30px">Journey</div><div class="k x" style="height:40px">Six parts</div><div class="w" style="height:30px">Why teams hand it over</div><div class="m" style="height:30px">Is it for you</div><div class="b x" style="height:32px">Case study</div><div class="w" style="height:30px">FAQ</div><div class="k" style="height:36px">Final CTA</div></div><p class="pg-note"><b>Three dark bands, and a second module set.</b> Same job as Lead Generation, built differently.</p></div>
-            <div class="pg"><span class="pg-name">Insights hub</span><div class="pg-stack"><div class="w" style="height:40px">Topic bar + top stories</div><div class="w" style="height:40px">Latest + most read</div><div class="w" style="height:30px">Topics</div><div class="b x" style="height:32px">Our authors</div><div class="k" style="height:36px">Final CTA</div></div><p class="pg-note"><b>Burgundy right against the Final CTA.</b></p></div>
-            <div class="pg"><span class="pg-name">About</span><div class="pg-stack"><div class="k" style="height:44px">Photo hero</div><div class="w" style="height:30px">Why we built Dreww</div><div class="k" style="height:34px">Origin, photo band</div><div class="w" style="height:30px">How we work</div><div class="k" style="height:34px">Team</div><div class="w" style="height:30px">Office</div><div class="b x" style="height:32px">Instagram</div><div class="k" style="height:36px">Final CTA</div></div><p class="pg-note"><b>Burgundy right against the Final CTA.</b></p></div>
-            <div class="pg"><span class="pg-name">Culture</span><div class="pg-stack"><div class="k" style="height:44px">Photo hero</div><div class="w" style="height:30px">How we work</div><div class="k" style="height:60px">Photo gallery</div><div class="b x" style="height:32px">Instagram, last</div></div><p class="pg-note"><b>No Final CTA.</b> The page ends on the feed.</p></div>
-          </div>
-          <div class="pg-legend"><span><i style="background:var(--color-burgundy)"></i>Burgundy</span><span><i style="background:#111"></i>Ink or dark photo</span><span><i style="background:#fff"></i>White</span><span><i style="background:var(--color-mist)"></i>Mist</span></div>
-        </div>
-      </div>
-
-      <div class="cmp">
-        <div class="cmp-head"><div><h3>Proposed: nine templates</h3><p>Every page uses one. A new page picks a template and fills it; it doesn’t get a new layout. Brand kit stays its own page.</p></div></div>
-        <div style="padding:28px 24px">
-          <div class="pg-row">
-            <div class="pg prop"><span class="pg-name">1 · Homepage</span><div class="pg-stack"><div class="b" style="height:56px">Burgundy hero</div><div class="w" style="height:30px">Services</div><div class="m" style="height:30px">Insights</div><div class="w" style="height:30px">Instagram</div><div class="m" style="height:30px">FAQ</div><div class="k" style="height:36px">Final CTA</div></div></div>
-            <div class="pg prop"><span class="pg-name">2 · Service</span><div class="pg-stack"><div class="b" style="height:56px">Burgundy hero + logos</div><div class="w" style="height:28px">What it is</div><div class="m" style="height:28px">Quote</div><div class="k" style="height:36px">How it works</div><div class="w" style="height:28px">Setup steps</div><div class="m" style="height:28px">Is it for you</div><div class="w" style="height:28px">Case study</div><div class="m" style="height:28px">FAQ</div><div class="k" style="height:36px">Final CTA</div></div></div>
-            <div class="pg prop"><span class="pg-name">3 · Case study</span><div class="pg-stack"><div class="b" style="height:56px">Burgundy hero + results</div><div class="w" style="height:28px">Challenge</div><div class="w r" style="height:28px">What we did</div><div class="b" style="height:30px">Pull quote</div><div class="w" style="height:28px">Results</div><div class="m" style="height:28px">About the client</div><div class="w" style="height:28px">Related</div><div class="k" style="height:36px">Final CTA</div></div></div>
-            <div class="pg prop"><span class="pg-name">4 · Article</span><div class="pg-stack"><div class="w" style="height:56px">White header, topic bar</div><div class="w r" style="height:80px">Reading column + side column</div><div class="m" style="height:30px">More from Insights</div><div class="k" style="height:36px">Final CTA</div></div><p class="pg-note">Insight posts and press releases.</p></div>
-            <div class="pg prop"><span class="pg-name">5 · Hub</span><div class="pg-stack"><div class="w" style="height:56px">White header, topic bar</div><div class="w r" style="height:40px">Featured</div><div class="m" style="height:40px">Grid + filters</div><div class="w" style="height:30px">FAQ, if any</div><div class="k" style="height:36px">Final CTA</div></div><p class="pg-note">Insights, Press, Case studies, Guides, Authors, Clients.</p></div>
-            <div class="pg prop"><span class="pg-name">6 · Company</span><div class="pg-stack"><div class="k" style="height:56px">Dark photo hero</div><div class="w" style="height:30px">Story</div><div class="k" style="height:34px">One photo band</div><div class="w" style="height:30px">Team or values</div><div class="m" style="height:30px">Instagram</div><div class="k" style="height:36px">Final CTA</div></div><p class="pg-note">About, Origin story, Culture.</p></div>
-            <div class="pg prop"><span class="pg-name">7 · Book a call</span><div class="pg-stack"><div class="b" style="height:72px">Burgundy hero, form inside</div><div class="m" style="height:30px">Logos</div><div class="w" style="height:30px">Reviews</div></div><p class="pg-note">The form is the ask, so no Final CTA.</p></div>
-            <div class="pg prop"><span class="pg-name">8 · Tool</span><div class="pg-stack"><div class="b" style="height:44px">Burgundy hero</div><div class="w" style="height:56px">Inputs + result</div><div class="m" style="height:30px">What it means</div><div class="w" style="height:30px">FAQ</div><div class="k" style="height:36px">Final CTA</div></div></div>
-            <div class="pg prop"><span class="pg-name">9 · Plain page</span><div class="pg-stack"><div class="w" style="height:44px">White header</div><div class="w r" style="height:90px">Reading column or form</div></div><p class="pg-note">Contact, Privacy, Terms, Data request. Contact keeps its short CTA to Book a call.</p></div>
-          </div>
+      <div class="cmp" id="tv">
+        <div class="cmp-head"><div><h3>Live pages next to the proposed template</h3><p>Pick a template. On the left, the real pages on dreww.ca today, captured December 3 at desktop width; scroll inside each to read the whole page. On the right, the template they move to and what changes.</p></div></div>
+        <div class="tv-tabs" role="tablist" aria-label="Page templates"></div>
+        <div class="tv-body">
+          <div><p class="pg-name" style="margin:0 0 12px;color:var(--color-burgundy)">Live today</p><div class="tv-live"></div></div>
+          <div class="tv-side"></div>
         </div>
         <div class="spec-list"><div><b>Burgundy hero</b>Pages that sell: homepage, service, case study, tool, Book a call, and the Case studies and Clients hubs</div><div><b>Dark photo hero</b>Company pages, where the team and the office are the story</div><div><b>White header</b>Reading pages: articles and the Insights, Press, Guides and Authors hubs, with the topic bar</div><div><b>Plain</b>Contact and legal: white, the reading column, nothing else above the fold</div></div>
       </div>
+<script>
+(function(){
+  const T=[
+    {n:'Homepage',v:1,shots:[['home','Homepage','/']],
+     st:[['b',56,'Burgundy hero'],['w',28,'Services'],['w r',28,'Reviews'],['m',28,'Insights'],['b',30,'Dreww News'],['m',28,'Instagram'],['w',28,'FAQ'],['k',36,'Final CTA']],
+     ch:['<b>Instagram moves above the FAQ.</b> Today it sits after the Final CTA, so the ask isn’t last (agreed in Section rhythm).','<b>Instagram goes mist.</b> Dreww News stays the one burgundy band.']},
+    {n:'Service',v:1,shots:[['service-leadgen','Lead Generation','/services/lead-generation'],['service-aos','Always-On Social','/services/always-on-social-media']],
+     st:[['b',56,'Burgundy hero + logos'],['w',26,'What it is'],['m',26,'Quote'],['k',34,'How it works'],['w',26,'Setup steps'],['m',26,'Is it for you'],['w',26,'Case study'],['m',26,'FAQ'],['k',36,'Final CTA']],
+     ch:['<b>One build for every service.</b> Always-On moves to the Lead Generation modules; E-commerce and User Acquisition pages use the same when they ship.','<b>One dark band:</b> How it works. Always-On has three today.','<b>Case study goes white.</b>','<b>Hero highlight goes white.</b> “Signed deals” is coral today; the highlight is for the homepage and the Final CTA only.']},
+    {n:'Case study',v:0,shots:[['casestudy','Erco','/case-studies/erco-lead-generation']],
+     st:[['b',56,'Burgundy hero + results'],['w',26,'Challenge'],['w r',26,'What we did'],['w r',26,'Ad to deal'],['k',30,'Results'],['m',26,'About + tool'],['w',26,'Related'],['k',36,'Final CTA']],
+     ch:['<b>Keep.</b> The case study already follows the template; all seven use it.']},
+    {n:'Article',v:0,shots:[['article-insight','Insight post','/insights/chatgpt-ads-limited-marketing-budget'],['article-press','Press release','/press-releases/julien-hudon-joins-dreww']],
+     st:[['w',56,'White header, topic bar'],['w r',90,'Reading column + side column'],['m',30,'More from Insights'],['k',36,'Final CTA']],
+     ch:['<b>Keep.</b> Insight posts and press releases already share the template.','Older posts move to the agreed long-form spacing (already on the to-do list).']},
+    {n:'Hub',v:1,shots:[['hub-insights','Insights','/insights'],['hub-casestudies','Case studies','/case-studies']],
+     st:[['w',56,'Header (white or burgundy)'],['w r',40,'Featured'],['m',40,'Grid + filters'],['w',28,'FAQ, if any'],['k',36,'Final CTA']],
+     ch:['<b>Our authors goes mist.</b> Today it’s burgundy, right against the Final CTA.','Reading hubs (Insights, Press, Guides, Authors) keep the white header; selling hubs (Case studies, Clients) keep burgundy.']},
+    {n:'Company',v:1,shots:[['company-about','About','/about'],['company-culture','Culture','/culture']],
+     st:[['k',56,'Dark photo hero'],['w',28,'Story'],['b',34,'One burgundy or photo band'],['w',28,'Team or values'],['m',28,'Instagram'],['k',36,'Final CTA']],
+     ch:['<b>One dark band.</b> About and Culture run several burgundy bands today.','<b>Culture gets a Final CTA.</b> It ends on the Instagram band.','<b>About’s closing CTA becomes the standard Final CTA</b> (ink with the warm glow).']},
+    {n:'Book a call',v:0,shots:[['bookcall','Book a call','/book-call']],
+     st:[['b',72,'Burgundy hero, form inside'],['m',30,'Logos'],['w',30,'Reviews']],
+     ch:['<b>Keep.</b> The form is the ask, so there’s no Final CTA.']},
+    {n:'Tool',v:1,shots:[['tool','Lead value calculator','/tools/lead-value-calculator']],
+     st:[['b',44,'Burgundy hero'],['w',56,'Inputs + result'],['m',30,'What it means'],['w',28,'FAQ'],['k',36,'Final CTA']],
+     ch:['<b>Hero highlight goes white.</b> “Worth to you?” is coral today.','Otherwise keep: it’s the template future tools copy.']},
+    {n:'Plain page',v:0,shots:[['plain-contact','Contact','/contact'],['plain-privacy','Privacy policy','/privacy-policy']],
+     st:[['w',44,'White header'],['w r',90,'Reading column or form']],
+     ch:['<b>Keep.</b> Contact keeps its short CTA to Book a call; legal pages end on the text.']}
+  ];
+  const root=document.getElementById('tv'); if(!root) return;
+  const tabs=root.querySelector('.tv-tabs'), live=root.querySelector('.tv-live'), side=root.querySelector('.tv-side');
+  T.forEach((t,i)=>{const b=document.createElement('button');b.className='tv-tab';b.type='button';b.setAttribute('role','tab');b.textContent=(i+1)+' · '+t.n;b.onclick=()=>show(i);tabs.appendChild(b);});
+  function show(i){
+    const t=T[i];
+    [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+    live.innerHTML=t.shots.map(([f,l,u])=>'<div class="tv-shot"><span class="pg-name" title="'+l+'">'+l+'</span><div class="tv-frame" tabindex="0" aria-label="'+l+', full page"><img src="img/templates/'+f+'.jpg" alt="The live '+l+' page on dreww.ca, top to bottom" loading="lazy"></div><span class="tv-links"><a href="img/templates/'+f+'.jpg" target="_blank" rel="noopener">Full size ↗</a><a href="https://dreww.ca'+u+'" target="_blank" rel="noopener">Live page ↗</a></span></div>').join('');
+    side.innerHTML='<div class="pg prop"><span class="pg-name">Proposed · '+t.n+'</span><div class="pg-stack">'+t.st.map(([c,h,l])=>'<div class="'+c+'" style="height:'+h+'px">'+l+'</div>').join('')+'</div></div>'
+      +'<span class="tv-verdict'+(t.v?' chg':'')+'">'+(t.v?'Changes':'Keep as is')+'</span><div><h4>What changes</h4><ul>'+t.ch.map(c=>'<li>'+c+'</li>').join('')+'</ul></div>';
+  }
+  show(0);
+})();
+</script>
 
       <div class="card-decide">
         <h3>Page templates · for review</h3>
