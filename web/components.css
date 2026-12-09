@@ -428,8 +428,15 @@
 .dw-cta-badge svg{position:absolute;inset:0;width:100%;height:100%;animation:dw-spin 16s linear infinite}
 .dw-cta-badge text{font:500 10.5px var(--dw-font-mono);letter-spacing:.18em;text-transform:uppercase;fill:currentColor}
 .dw-cta-badge b{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--dw-white);color:var(--dw-ink);font:400 18px var(--dw-font-display)}
+/* Small Final CTA: picked per page; regular button (.dw-btn, not --lg) */
+.dw-cta--sm{min-height:480px;padding-block:var(--dw-section-y-sm)}
+.dw-cta--sm .dw-display{font-size:var(--dw-fs-cta-sm);line-height:1.05}
+.dw-cta--sm .dw-lead{max-width:480px;font-size:var(--dw-fs-body)}
+.dw-cta--sm .dw-cta__actions{margin-top:var(--dw-space-xl)}
+.dw-cta--sm .dw-cta-badge{width:108px;height:108px;right:40px;top:40px}
+.dw-cta--sm .dw-cta-badge b{width:48px;height:48px;font-size:15px}
 @keyframes dw-spin{to{transform:rotate(360deg)}}
-@media (max-width:767px){.dw-cta{min-height:0}.dw-cta-badge{display:none}}
+@media (max-width:767px){.dw-cta,.dw-cta--sm{min-height:0}.dw-cta-badge{display:none}}
 
 @media (prefers-reduced-motion:reduce){
   [data-dw-rise] > *{animation:none}

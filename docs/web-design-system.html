@@ -839,6 +839,15 @@ main{min-width:0}
 @keyframes fc-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.fc .w > span{transform:none;transition:none}.fc-badge svg{animation:none}.fc .rot-list{transition:none}}
 @media (max-width:820px){.fc{padding:64px 20px;min-height:0}.fc-badge{display:none}}
+.fc--md h3{font-size:clamp(36px,4.4vw,68px)}
+.fc--sm{min-height:480px;padding:96px 40px}
+.fc--sm h3{font-size:clamp(32px,4.7vw,48px);line-height:1.05}
+.fc--sm .fc-lede{font-size:17px;max-width:480px}
+.fc--sm .fc-ctas{margin-top:24px}
+.fc--sm .fc-badge{width:108px;height:108px;right:40px;top:40px}
+.fc--sm .fc-badge b{width:48px;height:48px;font-size:15px}
+.acts.fc-size{display:flex;flex-direction:row;flex-wrap:wrap;gap:4px}
+.fc-size .act[aria-pressed="true"]{background:#111;color:#fff;border-color:#111}
 
 
 /* ===== Section rhythm (pattern) ===== */
@@ -2732,6 +2741,24 @@ footer{padding:40px 0 56px;font-family:var(--font-mono);font-size:11px;text-tran
         <div class="spec-list"><div><b>Ground</b>Ink with the warm glow. 120&nbsp;px top and bottom, at least 640 tall</div><div><b>Type</b>Eyebrow, Display 82 headline, lede #CFCFCF, 16 apart, 48 to the button</div><div><b>Phrase</b>Coral, on its own last line so it never pushes the headline around. Longest option 16 characters, so it fits a phone. Cycles every 2.4&nbsp;s</div><div><b>Buttons</b>Large primary Book a call, white wipe, no magnetic pull. An optional text link beside it, picked per page</div></div>
       </div>
 
+      <div class="cmp">
+        <div class="cmp-head"><div><h3>Small Final CTA · agreed</h3><p>Same ground, glow, eyebrow, coral phrase and badge. The headline steps down to 48, the lede to two lines, the button to the regular size, and the section gets shorter, for pages where the full Display size feels too loud. Picked per page. Switch to compare with the standard.</p></div><div class="acts fc-size" role="group" aria-label="Headline size"><button class="act" type="button" data-fcs="">Standard</button><button class="act" type="button" data-fcs="fc--sm" aria-pressed="true">Small</button></div></div>
+        <div class="fc on-dark in fc--sm" id="fc2">
+          <a class="fc-badge" href="#cta" aria-label="Book a call, rated 4.8 on Google"><svg viewBox="0 0 132 132" aria-hidden="true"><defs><path id="fc2-c" d="M66 66m-54 0a54 54 0 1 1 108 0a54 54 0 1 1-108 0"/></defs><text><textPath href="#fc2-c">Let’s talk growth · Let’s talk growth · </textPath></text></svg><b>4.8★</b></a>
+          <div class="fc-copy">
+            <p class="eb">Your next step</p>
+            <h3><span class="ln">Let’s talk about</span><span class="ln">your <span style="color:var(--color-coral)">pipeline</span></span></h3>
+            <p class="fc-lede">Tell us where your business is headed. We’ll tell you honestly if we’re the right fit.</p>
+            <div class="fc-ctas"><a class="btn btn--primary" href="#cta">Book a call</a><a class="link-arrow" href="#cta">Explore all services <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></div>
+          </div>
+        </div>
+        <div class="spec-list"><div><b>Type</b>Headline 48 (32 on phone), lede 17, two lines at most (about 20 words)</div><div><b>Size</b>96 top and bottom, at least 480 tall, 24 to the button, badge 108</div><div><b>Button</b>Regular Book a call (not large), optional text link beside it</div><div><b>Stays the same</b>Ink with the warm glow, eyebrow, the one coral phrase</div></div>
+      </div>
+<script>
+(function(){const f=document.getElementById('fc2');if(!f)return;const bs=[...document.querySelectorAll('.fc-size .act')];
+bs.forEach(b=>b.addEventListener('click',()=>{f.classList.remove('fc--md','fc--sm');if(b.dataset.fcs)f.classList.add(b.dataset.fcs);const k=f.querySelector('.btn');k.classList.toggle('btn--lg',!b.dataset.fcs);bs.forEach(x=>x.setAttribute('aria-pressed',x===b));}));})();
+</script>
+
       <div class="card-decide">
         <h3>Final CTA · agreed</h3>
         <div class="cd-grid">
@@ -2968,6 +2995,9 @@ footer{padding:40px 0 56px;font-family:var(--font-mono);font-size:11px;text-tran
         <div class="q"><h3>Page templates: nine, each with a fixed shape</h3>
           <p>80 English pages, 13 kinds of page, four hero styles chosen page by page. Agreed: nine templates (homepage, service, case study, article, hub, company, Book a call, tool, plain page), each with a fixed hero, section order and ending; a new page picks one. Three heroes: burgundy for pages that sell and company pages, a white header with the topic bar for reading pages, plain for contact and legal. Every page ends on the Final CTA except Book a call and legal. Company pages follow the burgundy About redesign, alternating burgundy and light. A light section follows a burgundy hero most of the time. Agreed Dec 3, 2026.</p>
           <p class="todo">To do: Always-On onto the Lead Generation build (one dark band, case study white) · E-commerce and User Acquisition pages on the service template · build the burgundy company pages from the About redesign, Culture with a Final CTA · Insights hub “Our authors” to mist · homepage Instagram above the FAQ, on mist · hero highlight to white on Lead Generation and the calculator</p></div>
+        <div class="q"><h3>Final CTA: a small size</h3>
+          <p>For pages where the Display headline is too loud. Same ink ground, warm glow, eyebrow, coral phrase and badge. Headline 48 (32 on phone), lede two lines at most, regular Book a call instead of large, 96 top and bottom, at least 480 tall. Picked per page; the standard stays the default. Agreed Dec 9, 2026.</p>
+          <p class="todo">To do: add the small variant to the theme’s Final CTA module as an option</p></div>
       </div>
     </div>
   </section>
