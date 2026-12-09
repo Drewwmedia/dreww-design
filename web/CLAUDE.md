@@ -121,12 +121,13 @@ Header, menu and footer are single theme modules (`hv4-*`), not shared component
 - Everything stops for `prefers-reduced-motion`.
 
 ### Components
-- Buttons: one primary per section. Final CTA: one large primary, Book a call, with at most one text link beside it, never a second button.
+- Buttons: one primary per section. Final CTA: one large primary (regular in the small Final CTA), Book a call, with at most one text link beside it, never a second button.
 - Cards: ink spread for cards you act on (service, FAQ), coral border for cards you read (review, case study, logo tile). No lift, no shadow.
 - FAQ: heading pinned left, list right, one answer open, the first open on load. Eight questions at most; the first sentence answers outright in 60 words or fewer. Ships FAQPage schema. A "Still have a question? Book a call" link under the heading.
 - Review carousel: short HubDB testimonials, word for word, 55 words at most, always shown in full; every card as tall as the longest. Linked to the Google profile.
 - Logo marquee: 32px tall, 64 apart; white at 75% on dark, ink at 60% on light with colour on hover.
 - Final CTA: ink with the warm glow, Display headline whose coral phrase sits alone on the last line (16 characters at most), cycling on the homepage and hubs, held on service pages (`data-dw-cta-hold`). The spinning badge is desktop only.
+- Small Final CTA (`.dw-cta--sm`), picked per page where Display is too loud; the standard stays the default. Same ground, eyebrow, coral phrase and badge. Headline 48 (`--dw-fs-cta-sm`, 32 on phone), lede two lines at most (about 20 words), regular Book a call, 96 top and bottom, at least 480 tall.
 - Forms: label above, 8px cut inputs on mist, focus white with a burgundy border and coral ring, errors in red with an icon. Never dark forms except the footer newsletter.
 
 ### Page shape
